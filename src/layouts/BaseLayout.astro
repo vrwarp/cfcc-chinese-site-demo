@@ -20,14 +20,14 @@ const {
   title,
   description = SITE.description,
   indexable = true,
-  image = '/images/hero.webp',
+  image = '/images/home/sanctuary.webp',
   imageAlt = `${SITE.name} — ${SITE.tagline}`,
   ogType = 'website',
   structuredData,
 } = Astro.props;
 
 const pageTitle = title === SITE.name ? SITE.name : `${title} | ${SITE.name}`;
-const siteOrigin = Astro.site ?? 'https://your-username.github.io';
+const siteOrigin = Astro.site ?? 'https://vrwarp.github.io';
 const normalizedPath = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
 const canonicalUrl = new URL(normalizedPath, siteOrigin).toString();
 const ogImageUrl = absoluteUrl(image, siteOrigin);
@@ -35,17 +35,27 @@ const homeUrl = absoluteUrl('/', siteOrigin);
 const orgId = `${homeUrl}#organization`;
 const websiteId = `${homeUrl}#website`;
 
-const isHome = normalizedPath === url('/');
+const isHome = normalizedPath === url('/') || normalizedPath === `${url('/')}/`;
 
 const baseGraph: Record<string, unknown>[] = isHome
   ? [
       {
-        '@type': 'Organization',
+        '@type': 'Church',
         '@id': orgId,
         name: SITE.name,
+        alternateName: SITE.englishName,
         url: homeUrl,
         description: SITE.description,
         email: SITE.email,
+        telephone: SITE.phone,
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: SITE.address.street,
+          addressLocality: 'Hayward',
+          addressRegion: 'CA',
+          postalCode: '94541',
+          addressCountry: 'US',
+        },
       },
       {
         '@type': 'WebSite',
@@ -53,6 +63,7 @@ const baseGraph: Record<string, unknown>[] = isHome
         url: homeUrl,
         name: SITE.name,
         description: SITE.description,
+        inLanguage: 'zh-Hant',
         publisher: { '@id': orgId },
       },
     ]
@@ -63,6 +74,7 @@ const baseGraph: Record<string, unknown>[] = isHome
         url: canonicalUrl,
         name: pageTitle,
         description,
+        inLanguage: 'zh-Hant',
         isPartOf: { '@id': websiteId },
         about: { '@id': orgId },
       },
@@ -81,7 +93,7 @@ const jsonLd = {
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="zh-Hant">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -91,12 +103,19 @@ const jsonLd = {
     <link rel="canonical" href={canonicalUrl} />
     <link rel="sitemap" type="application/xml" href={url('/sitemap-index.xml')} />
 
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:site_name" content={SITE.name} />
-    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale" content="zh_TW" />
     <meta property="og:image" content={ogImageUrl} />
     <meta property="og:image:alt" content={imageAlt} />
 
@@ -106,25 +125,74 @@ const jsonLd = {
     <meta name="twitter:image" content={ogImageUrl} />
     <meta name="twitter:image:alt" content={imageAlt} />
 
-    <meta name="theme-color" content="#0A0A0A" />
-    <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+    <meta name="theme-color" content="#24331C" />
+    <link rel="icon" type="image/webp" href={url('/images/branding/logo-mark.webp')} />
+
+    <script is:inline>
+      try {
+        const scale = localStorage.getItem('cfcc-text-scale');
+        if (scale === 'sm' || scale === 'md' || scale === 'lg') {
+          document.documentElement.dataset.textScale = scale;
+        }
+      } catch {}
+    </script>
     <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
-  <body class="min-h-screen flex flex-col bg-neutral-950 text-neutral-950">
+  <body class="min-h-screen flex flex-col bg-forest-950 text-[#1F241D]">
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-neutral-950"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-forest-950"
     >
-      Skip to main content
+      跳至主要內容
     </a>
 
     <Header />
 
-    <main id="main-content" class="flex-1 bg-neutral-50" data-pagefind-body={indexable ? '' : undefined}>
+    <main id="main-content" class="flex-1 bg-ivory-50" data-pagefind-body={indexable ? '' : undefined}>
       <slot />
     </main>
 
     <Footer />
     <SearchModal />
+
+    <script>
+      import { initScriptSwitcher } from '../lib/chinese-converter';
+
+      // Initialize Traditional <-> Simplified switcher
+      initScriptSwitcher();
+
+      // Initialize senior-friendly font-size switcher (小 / 中 / 大)
+      const TEXT_SCALE_KEY = 'cfcc-text-scale';
+      function applyTextScale(scale: 'sm' | 'md' | 'lg') {
+        document.documentElement.dataset.textScale = scale;
+        try {
+          localStorage.setItem(TEXT_SCALE_KEY, scale);
+        } catch {}
+        document.querySelectorAll<HTMLElement>('[data-text-scale-btn]').forEach((btn) => {
+          const active = btn.dataset.textScaleBtn === scale;
+          const isDark = btn.dataset.theme === 'dark';
+          btn.setAttribute('aria-pressed', String(active));
+          btn.classList.toggle('bg-forest-900', active);
+          btn.classList.toggle('text-white', active);
+          if (isDark) {
+            btn.classList.toggle('text-ivory-200', !active);
+            btn.classList.remove('text-neutral-700');
+          } else {
+            btn.classList.toggle('text-neutral-700', !active);
+            btn.classList.remove('text-ivory-200');
+          }
+        });
+      }
+
+      const savedScale = (document.documentElement.dataset.textScale as 'sm' | 'md' | 'lg') || 'md';
+      applyTextScale(savedScale);
+
+      document.querySelectorAll<HTMLElement>('[data-text-scale-btn]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = btn.dataset.textScaleBtn;
+          if (val === 'sm' || val === 'md' || val === 'lg') applyTextScale(val);
+        });
+      });
+    </script>
   </body>
 </html>

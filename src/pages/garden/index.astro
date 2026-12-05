@@ -1,0 +1,131 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { url } from '../../lib/url';
+
+const posts = (await getCollection('garden')).sort((a, b) => b.data.date.localeCompare(a.data.date));
+const yehCount = posts.filter((p) => p.data.category === 'rev-yeh-devotion').length;
+const chiuCount = posts.filter((p) => p.data.category === 'rev-chiu').length;
+const otherCount = posts.length - yehCount - chiuCount;
+---
+
+<BaseLayout
+  title="海沃園地"
+  description={`中華歸主海沃教會海沃園地：收錄葉耿齊牧師靈修默想（${yehCount} 篇）、焦源濂牧師文集（${chiuCount} 篇）與教會靈修見證文章，共 ${posts.length} 篇文字典藏。`}
+>
+  <PageHeader
+    eyebrow={`‖ 靈修默想・牧者文集・共 ${posts.length} 篇 ‖`}
+    sealText="園地"
+    watermark="Garden"
+    breadcrumbs={[{ label: '海沃園地' }]}
+  >
+    海沃園地
+    <Fragment slot="subtitle">
+      收錄葉耿齊牧師每日靈修默想、焦源濂牧師屬靈文集與教會見證分享，陪伴您在神的話語中得力。
+    </Fragment>
+  </PageHeader>
+
+  <section class="mx-auto max-w-[1160px] px-4 py-12 sm:px-6">
+    <!-- Category Filter Tabs -->
+    <div class="flex flex-wrap items-center gap-2 border-b border-ivory-200 pb-5" role="tablist" aria-label="海沃園地文章分類">
+      <button
+        type="button"
+        role="tab"
+        aria-selected="true"
+        data-cat-tab="all"
+        class="rounded-lg bg-forest-900 px-4 py-2 text-sm font-bold text-white transition-colors"
+      >
+        全部文章（{posts.length}）
+      </button>
+      <button
+        type="button"
+        role="tab"
+        aria-selected="false"
+        data-cat-tab="rev-yeh-devotion"
+        class="rounded-lg border border-ivory-200 bg-white px-4 py-2 text-sm font-semibold text-forest-950 hover:bg-ivory-100 transition-colors"
+      >
+        葉耿齊牧師靈修默想（{yehCount}）
+      </button>
+      <button
+        type="button"
+        role="tab"
+        aria-selected="false"
+        data-cat-tab="rev-chiu"
+        class="rounded-lg border border-ivory-200 bg-white px-4 py-2 text-sm font-semibold text-forest-950 hover:bg-ivory-100 transition-colors"
+      >
+        焦源濂牧師文集（{chiuCount}）
+      </button>
+      {otherCount > 0 && (
+        <button
+          type="button"
+          role="tab"
+          aria-selected="false"
+          data-cat-tab="other"
+          class="rounded-lg border border-ivory-200 bg-white px-4 py-2 text-sm font-semibold text-forest-950 hover:bg-ivory-100 transition-colors"
+        >
+          教會園地與裝備（{otherCount}）
+        </button>
+      )}
+    </div>
+
+    <!-- Editorial Reading List -->
+    <div id="garden-list" class="mt-6 divide-y divide-ivory-200 border-b border-ivory-200">
+      {posts.map((post) => (
+        <a
+          href={url(`/garden/${post.id}`)}
+          data-cat={post.data.category}
+          class="group grid items-baseline gap-3 px-2 py-5 hover:bg-white transition-colors sm:grid-cols-12"
+        >
+          <div class="font-mono text-sm font-semibold text-forest-700 sm:col-span-2">{post.data.date}</div>
+          <div class="sm:col-span-7">
+            <h2 class="font-serif text-xl font-bold text-forest-950 group-hover:text-cinnabar-700 transition-colors">
+              {post.data.title}
+            </h2>
+            <p class="mt-1.5 text-sm leading-relaxed text-neutral-700 line-clamp-2">{post.data.summary}</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 sm:col-span-3 sm:justify-end">
+            <span class="rounded bg-ivory-100 px-2.5 py-1 text-xs font-semibold text-forest-900">
+              {post.data.categoryLabel}
+            </span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <script>
+    const tabs = document.querySelectorAll<HTMLButtonElement>('[data-cat-tab]');
+    const items = document.querySelectorAll<HTMLElement>('#garden-list > a[data-cat]');
+
+    function selectCategory(cat: string) {
+      tabs.forEach((btn) => {
+        const active = btn.dataset.catTab === cat;
+        btn.setAttribute('aria-selected', String(active));
+        btn.classList.toggle('bg-forest-900', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('bg-white', !active);
+        btn.classList.toggle('text-forest-950', !active);
+        btn.classList.toggle('border', !active);
+        btn.classList.toggle('border-ivory-200', !active);
+      });
+
+      items.forEach((el) => {
+        const itemCat = el.dataset.cat || '';
+        const visible =
+          cat === 'all' ||
+          itemCat === cat ||
+          (cat === 'other' && itemCat !== 'rev-yeh-devotion' && itemCat !== 'rev-chiu');
+        el.style.display = visible ? '' : 'none';
+      });
+    }
+
+    tabs.forEach((btn) => {
+      btn.addEventListener('click', () => selectCategory(btn.dataset.catTab || 'all'));
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    const initial = params.get('cat');
+    if (initial) selectCategory(initial);
+  </script>
+</BaseLayout>

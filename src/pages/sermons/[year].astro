@@ -1,0 +1,130 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import YouTubeEmbed from '../../components/YouTubeEmbed.astro';
+import { url } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const allYears = (await getCollection('sermons')).sort((a, b) => b.data.year - a.data.year);
+  return allYears.map((entry, idx) => ({
+    params: { year: String(entry.data.year) },
+    props: {
+      entry,
+      allYears: allYears.map((y) => y.data.year),
+      prevYear: allYears[idx + 1]?.data.year,
+      nextYear: allYears[idx - 1]?.data.year,
+    },
+  }));
+}
+
+const { entry, allYears, prevYear, nextYear } = Astro.props;
+const { year, title, theme, youtubeChannelUrl, featuredYoutubeId, items } = entry.data;
+---
+
+<BaseLayout
+  title={title}
+  description={`中華歸主海沃教會 ${year} 年證道錄音典藏，共收錄 ${items.length} 篇主日講道錄音${theme ? `（年度主題：${theme}）` : ''}，支援線上 MP3 播放與講義下載。`}
+>
+  <PageHeader
+    eyebrow={`‖ ${year} 年度主日講道典藏 · 共 ${items.length} 篇 ‖`}
+    sealText={String(year)}
+    watermark="Sermon"
+    breadcrumbs={[
+      { label: '講道錄音', href: '/sermons' },
+      { label: `${year} 年` },
+    ]}
+  >
+    {title}
+    <Fragment slot="subtitle">
+      {theme ? `年度主題：${theme}` : `收錄 ${year} 年中華歸主海沃教會主日崇拜與特別聚會證道錄音。`}
+    </Fragment>
+  </PageHeader>
+
+  <section class="mx-auto max-w-[1240px] px-4 py-12 sm:px-6">
+    <!-- Quick Year Navigation -->
+    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-ivory-200 pb-5">
+      <div class="flex flex-wrap items-center gap-2">
+        {nextYear && (
+          <a href={url(`/sermons/${nextYear}`)} class="rounded-lg border border-ivory-200 bg-white px-3.5 py-2 text-sm font-semibold text-forest-950 hover:bg-ivory-100">
+            ← {nextYear} 年
+          </a>
+        )}
+        <a href={url('/sermons')} class="rounded-lg bg-forest-900 px-3.5 py-2 text-sm font-semibold text-white hover:bg-forest-800">
+          全部年份（{allYears[allYears.length - 1]}–{allYears[0]}）
+        </a>
+        {prevYear && (
+          <a href={url(`/sermons/${prevYear}`)} class="rounded-lg border border-ivory-200 bg-white px-3.5 py-2 text-sm font-semibold text-forest-950 hover:bg-ivory-100">
+            {prevYear} 年 →
+          </a>
+        )}
+      </div>
+
+      {youtubeChannelUrl && (
+        <a
+          href={youtubeChannelUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 rounded-lg border border-gold-500/70 bg-white px-4 py-2 text-sm font-bold text-forest-950 hover:bg-ivory-100"
+        >
+          <span>YouTube 主日錄影頻道 ↗</span>
+        </a>
+      )}
+    </div>
+
+    {featuredYoutubeId && (
+      <div class="mt-8 max-w-3xl">
+        <p class="mb-3 text-xs font-bold tracking-[0.18em] text-cinnabar-700">本年度精選錄影</p>
+        <YouTubeEmbed youtubeId={featuredYoutubeId} title={`${year} 主日講道精選錄影`} />
+      </div>
+    )}
+
+    <!-- Full Sermon List -->
+    <div class="mt-10 divide-y divide-ivory-200 border-y border-ivory-200">
+      {items.map((item) => (
+        <article class="grid items-center gap-4 py-4 lg:grid-cols-12">
+          <div class="font-mono text-sm font-semibold text-forest-700 lg:col-span-2">{item.date}</div>
+          <div class="lg:col-span-4">
+            <h2 class="font-serif text-lg font-bold text-forest-950">{item.title}</h2>
+            <p class="mt-0.5 text-xs text-neutral-600">
+              {item.scripture && <span>{item.scripture}</span>}
+              {item.scripture && item.speaker && <span class="mx-1.5">·</span>}
+              {item.speaker && <span class="font-semibold text-forest-800">{item.speaker}</span>}
+            </p>
+          </div>
+          <div class="lg:col-span-4">
+            {item.audioUrl ? (
+              <audio controls preload="none" class="w-full h-9">
+                <source src={item.audioUrl} type="audio/mpeg" />
+              </audio>
+            ) : (
+              <span class="text-xs text-neutral-500">無 MP3 錄音</span>
+            )}
+          </div>
+          <div class="flex flex-wrap gap-2 lg:col-span-2 lg:justify-end">
+            {item.pdfUrl && (
+              <a
+                href={item.pdfUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="rounded-md border border-ivory-200 bg-white px-3 py-1.5 text-xs font-bold text-forest-900 hover:bg-ivory-100"
+              >
+                講義 PDF
+              </a>
+            )}
+            {item.youtubeId && (
+              <a
+                href={`https://www.youtube.com/watch?v=${item.youtubeId}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="rounded-md bg-cinnabar-700 px-3 py-1.5 text-xs font-bold text-white hover:bg-cinnabar-800"
+              >
+                YouTube
+              </a>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

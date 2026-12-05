@@ -1,57 +1,88 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
+import EmbedFrame from '../components/EmbedFrame.astro';
 import { SITE } from '../data/site';
+import { url } from '../lib/url';
 ---
 
 <BaseLayout
-  title="Contact"
-  description="Find our hours, street address, phone number, and email to get in touch with our team."
+  title="聯絡我們"
+  description="歡迎與中華歸主海沃教會聯絡：辦公室時間週二至週五 9:00 AM–5:00 PM，地址 157 Smalley Ave, Hayward, CA 94541，電話 (510) 581-1630。"
 >
-  <PageHeader breadcrumbs={[{ label: 'Contact' }]}>
-    Contact Us
-    <Fragment slot="eyebrow">Get in Touch</Fragment>
+  <PageHeader
+    eyebrow="‖ 聯絡與交通 ‖"
+    watermark="Contact"
+    breadcrumbs={[{ label: '聯絡我們' }]}
+  >
+    聯絡我們
     <Fragment slot="subtitle">
-      Questions, visits, or collaborations—we would love to hear from you.
+      若您想進一步了解聚會、小組團契、兒童事工或信仰問題，誠摯邀請您與我們聯絡，一同經歷神的愛。
     </Fragment>
   </PageHeader>
 
-  <section class="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8 space-y-12">
-    <div class="grid divide-y divide-neutral-300 border-y border-neutral-300 md:grid-cols-2 md:divide-x md:divide-y-0">
-      <div class="py-8 md:pr-8 space-y-2">
-        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-neutral-500">
-          Location &amp; Hours
-        </p>
-        <h2 class="font-display text-xl font-bold text-neutral-950">Visit Us</h2>
-        <p class="text-sm leading-relaxed text-neutral-700">{SITE.address.full}</p>
-        <p class="text-sm leading-relaxed text-neutral-600">{SITE.hours}</p>
+  <section class="mx-auto max-w-[1240px] px-4 py-14 sm:px-6">
+    <div class="grid gap-12 lg:grid-cols-12">
+      <!-- Left: Hairline-ruled info -->
+      <div class="lg:col-span-5">
+        <h2 class="font-serif text-2xl font-bold text-forest-950">教會辦公室資訊</h2>
+        <dl class="mt-6 divide-y divide-ivory-200 border-y border-ivory-200">
+          <div class="py-4">
+            <dt class="text-xs font-semibold tracking-[0.16em] text-cinnabar-700">教會地址</dt>
+            <dd class="mt-1 text-base font-semibold text-forest-950">{SITE.address.full}</dd>
+            <dd class="mt-1.5">
+              <a href={url('/about/location-parking')} class="text-sm font-semibold text-forest-800">查看免費停車場與停車指引 →</a>
+            </dd>
+          </div>
+          <div class="py-4">
+            <dt class="text-xs font-semibold tracking-[0.16em] text-cinnabar-700">辦公室時間</dt>
+            <dd class="mt-1 text-base text-neutral-800">{SITE.hours}</dd>
+          </div>
+          <div class="py-4">
+            <dt class="text-xs font-semibold tracking-[0.16em] text-cinnabar-700">聯絡電話</dt>
+            <dd class="mt-1 text-base font-semibold text-forest-950">
+              <a href={SITE.phoneHref}>{SITE.phone}</a>
+            </dd>
+          </div>
+          <div class="py-4">
+            <dt class="text-xs font-semibold tracking-[0.16em] text-cinnabar-700">電子郵件</dt>
+            <dd class="mt-1 text-base font-semibold text-forest-950">
+              <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+            </dd>
+          </div>
+          <div class="py-4">
+            <dt class="text-xs font-semibold tracking-[0.16em] text-cinnabar-700">主日聚會時間</dt>
+            <dd class="mt-1 text-base text-neutral-800">
+              中文主日聚會：{SITE.worship.serviceTime}<br />
+              主日晨禱：{SITE.worship.prayerTime}（{SITE.worship.prayerLocation}）
+            </dd>
+          </div>
+        </dl>
+
+        <div class="mt-8 border-l-2 border-cinnabar-700 pl-5">
+          <h3 class="font-serif text-lg font-bold text-forest-950">寫信給教會同工</h3>
+          <p class="mt-2 text-sm leading-relaxed text-neutral-700">
+            有任何問題、代禱事項或想預約認識教會，歡迎直接寄信至教會辦公室，我們會盡快透過電郵或電話回覆您。
+          </p>
+          <a
+            href={`mailto:${SITE.email}?subject=${encodeURIComponent('教會聚會與信仰詢問')}`}
+            class="mt-4 inline-flex items-center gap-2 rounded-lg bg-forest-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-forest-800 transition-colors"
+          >
+            <span>寄送電子郵件給我們</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
       </div>
 
-      <div class="py-8 md:pl-8 space-y-2">
-        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-neutral-500">
-          Direct Contact
-        </p>
-        <h2 class="font-display text-xl font-bold text-neutral-950">Email &amp; Phone</h2>
-        <p class="text-sm leading-relaxed text-neutral-700">
-          Email:{' '}
-          <a href={`mailto:${SITE.email}`} class="font-medium text-neutral-950 hover:text-neutral-600">
-            {SITE.email}
-          </a>
-        </p>
-        <p class="text-sm leading-relaxed text-neutral-700">
-          Phone:{' '}
-          <a href={SITE.phoneHref} class="font-medium text-neutral-950 hover:text-neutral-600">
-            {SITE.phone}
-          </a>
-        </p>
+      <!-- Right: Google Maps Embed -->
+      <div class="lg:col-span-7">
+        <EmbedFrame
+          title="中華歸主海沃教會位置地圖"
+          src="https://maps.google.com/maps?q=157+Smalley+Ave,+Hayward,+CA+94541&t=&z=15&ie=UTF8&iwloc=&output=embed"
+          heightClass="h-[440px]"
+          openLabel="在 Google 地圖開啟"
+        />
       </div>
-    </div>
-
-    <div class="border-l-2 border-neutral-950 pl-6 space-y-2">
-      <h2 class="font-display text-lg font-bold text-neutral-950">Need to customize this page?</h2>
-      <p class="text-sm leading-relaxed text-neutral-600">
-        Update your organization name, address, hours, and navigation in <code class="font-mono text-xs">src/data/site.ts</code>, or edit any copy directly in Halley.
-      </p>
     </div>
   </section>
 </BaseLayout>

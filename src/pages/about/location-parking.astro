@@ -1,0 +1,114 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import EmbedFrame from '../../components/EmbedFrame.astro';
+import { SITE } from '../../data/site';
+import { url } from '../../lib/url';
+---
+
+<BaseLayout
+  title="停車指引"
+  description="中華歸主海沃教會停車指引：A、B、C 三處教會停車場與周邊公共路邊免費停車地點說明，附 Google Map 導航。"
+>
+  <PageHeader
+    eyebrow="‖ 交通與停車 ‖"
+    watermark="Parking"
+    breadcrumbs={[{ label: '關於我們', href: '/about/our-story' }, { label: '停車指引' }]}
+  >
+    停車指引
+    <Fragment slot="subtitle">
+      教會停車場及周邊設有多處免費停車地點，點擊地址即可開啟 Google Map 直接導航。
+    </Fragment>
+  </PageHeader>
+
+  <section class="mx-auto max-w-[1240px] px-4 py-14 sm:px-6">
+    <div class="border-l-2 border-cinnabar-700 bg-white px-6 py-4 text-sm leading-relaxed text-neutral-800 shadow-xs">
+      <strong>溫馨提醒：</strong> 除 A 停車場專供初次來訪者、共乘長者及殘障人士使用外，其餘停車地點採取「先到先得」原則。請勿將貴重物品留在車內，並請<strong>勿停在 Amtrak 火車站專用停車場</strong>。
+    </div>
+
+    <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <a
+        href="https://maps.google.com/?q=157+Smalley+Ave,+Hayward,+CA+94541"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="rounded-xl border border-ivory-200 bg-white p-6 shadow-xs hover:shadow-md transition-shadow"
+      >
+        <span class="inline-block rounded bg-cinnabar-700 px-2.5 py-0.5 text-xs font-bold text-white">A 停車場（正門入口）</span>
+        <h2 class="mt-3 font-serif text-xl font-bold text-forest-950">教會大堂正門</h2>
+        <p class="mt-2 font-mono text-sm text-forest-800">157 Smalley Ave, Hayward, CA 94541</p>
+        <p class="mt-3 text-sm text-neutral-700">專供「初次來訪者」、「共乘長者」及「無障礙／殘障」車輛停放。</p>
+        <p class="mt-4 text-sm font-bold text-cinnabar-700">開啟 Google Map 導航 ↗</p>
+      </a>
+
+      <a
+        href="https://maps.google.com/?q=157+Smalley+Ave,+Hayward,+CA+94541"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="rounded-xl border border-ivory-200 bg-white p-6 shadow-xs hover:shadow-md transition-shadow"
+      >
+        <span class="inline-block rounded bg-forest-900 px-2.5 py-0.5 text-xs font-bold text-white">B 停車場（L 型）</span>
+        <h2 class="mt-3 font-serif text-xl font-bold text-forest-950">教會大堂背面及側面</h2>
+        <p class="mt-2 font-mono text-sm text-forest-800">157 Smalley Ave, Hayward, CA 94541</p>
+        <p class="mt-3 text-sm text-neutral-700">請勿並排停車或將車停在消防緊急通道上。</p>
+        <p class="mt-4 text-sm font-bold text-forest-900">開啟 Google Map 導航 ↗</p>
+      </a>
+
+      <a
+        href="https://maps.google.com/?q=100+A+St,+Hayward,+CA+94541"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="rounded-xl border border-ivory-200 bg-white p-6 shadow-xs hover:shadow-md transition-shadow"
+      >
+        <span class="inline-block rounded bg-forest-700 px-2.5 py-0.5 text-xs font-bold text-white">C 佳美停車場</span>
+        <h2 class="mt-3 font-serif text-xl font-bold text-forest-950">教會附近停車場</h2>
+        <p class="mt-2 font-mono text-sm text-forest-800">100 A St, Hayward, CA 94541（Meekland Ave 入口）</p>
+        <p class="mt-3 text-sm text-neutral-700">午餐結束後此停車場需清空關閉，請及時移至其他地點。</p>
+        <p class="mt-4 text-sm font-bold text-forest-900">開啟 Google Map 導航 ↗</p>
+      </a>
+    </div>
+
+    <!-- Surrounding Street Parking & Diagrams -->
+    <div class="mt-12 grid gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-5 space-y-4">
+        <h2 class="font-serif text-2xl font-bold text-forest-950">周邊免費路邊停車（步行可達）</h2>
+        <ul class="divide-y divide-ivory-200 border-y border-ivory-200 text-sm text-neutral-800">
+          <li class="py-3">Smalley Ave 路邊停車</li>
+          <li class="py-3">A St 路邊停車</li>
+          <li class="py-3">Martin Luther King Dr 路邊停車</li>
+          <li class="py-3">Cannery Park 公園周邊</li>
+        </ul>
+        <p class="text-xs text-neutral-600">
+          教會主地址：{SITE.address.full} · 電話：{SITE.phone}
+        </p>
+        <div class="pt-2">
+          <img
+            src={url('/images/pages/parking-1.webp')}
+            alt="中華歸主海沃教會停車場平面示意圖"
+            class="w-full rounded-xl border border-ivory-200 bg-white shadow-xs"
+          />
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 space-y-6">
+        <EmbedFrame
+          title="中華歸主海沃教會 Google 地圖導航"
+          src="https://maps.google.com/maps?q=157+Smalley+Ave,+Hayward,+CA+94541&t=&z=16&ie=UTF8&iwloc=&output=embed"
+          heightClass="h-[420px]"
+          openLabel="在 Google 地圖開啟"
+        />
+        <div class="grid gap-4 sm:grid-cols-2">
+          <img
+            src={url('/images/pages/parking-2.webp')}
+            alt="教會周邊停車場位置圖"
+            class="w-full rounded-xl border border-ivory-200 bg-white object-cover shadow-xs"
+          />
+          <img
+            src={url('/images/pages/parking-3.webp')}
+            alt="教會入口與停車路線指引圖"
+            class="w-full rounded-xl border border-ivory-200 bg-white object-cover shadow-xs"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+---
+
+<BaseLayout
+  title="使命異象及核心價值"
+  description="中華歸主海沃教會使命異象及核心價值：活出愛耶穌、像耶穌、傳耶穌的生命，實踐大誡命與大使命，以及 2007–2027 歷年教會年度主題。"
+>
+  <PageHeader
+    eyebrow="‖ 異象與核心價值 ‖"
+    sealText="使命"
+    watermark="Mission"
+    breadcrumbs={[{ label: '關於我們', href: '/about/our-story' }, { label: '使命異象及核心價值' }]}
+  >
+    使命異象及核心價值
+    <Fragment slot="subtitle">
+      與人一起活出「愛耶穌、像耶穌、傳耶穌」的生命，將耶穌基督的福音傳給萬民，使他們也作主門徒！
+    </Fragment>
+  </PageHeader>
+
+  <section class="mx-auto max-w-[1060px] px-4 py-14 sm:px-6">
+    <!-- Mission Callout -->
+    <div class="border-l-3 border-cinnabar-700 bg-white p-8 shadow-xs rounded-r-xl">
+      <p class="text-xs font-bold tracking-[0.2em] text-cinnabar-700">教會使命</p>
+      <h2 class="mt-2 font-serif text-3xl font-bold text-forest-950">愛耶穌・像耶穌・傳耶穌</h2>
+      <p class="mt-4 text-base leading-[1.9] text-neutral-800">
+        我們的使命是在東灣一帶，一起活出熱切「愛耶穌、像耶穌、傳耶穌」的生命！我們相信，這樣的生活方式正是在群體中實踐耶穌的「大誡命」與「大使命」：連結真神、連結他人、連結世界、連結真我。
+      </p>
+      <blockquote class="mt-5 border-t border-ivory-200 pt-4 text-sm leading-relaxed text-neutral-600">
+        「所以，你們要去，使萬民作我的門徒，奉父、子、聖靈的名給他們施洗。凡我所吩咐你們的，都教訓他們遵守，我就常與你們同在，直到世界的末了。」—— 馬太福音 28:19–20
+      </blockquote>
+    </div>
+
+    <!-- Core Values -->
+    <div class="mt-14">
+      <h2 class="font-serif text-2xl font-bold text-forest-950">我們的核心價值</h2>
+      <div class="mt-6 grid gap-8 md:grid-cols-3">
+        <div class="border-t-2 border-forest-900 pt-5">
+          <h3 class="font-serif text-xl font-bold text-forest-950">品格與生命見證</h3>
+          <p class="mt-3 text-sm leading-relaxed text-neutral-700">
+            行事為人與所蒙的恩召相稱，因著對上帝恩典的回應結出好行為，藉著真實的生命見證，將人引進上帝的國度。
+          </p>
+        </div>
+        <div class="border-t-2 border-forest-900 pt-5">
+          <h3 class="font-serif text-xl font-bold text-forest-950">看重整個家庭的建造</h3>
+          <p class="mt-3 text-sm leading-relaxed text-neutral-700">
+            家庭是上帝親自設立和賜福的制度，是實踐福音真理最美好的場所；我們竭力在婚姻與親子關係中學習彼此饒恕、彼此服事、彼此相愛。
+          </p>
+        </div>
+        <div class="border-t-2 border-forest-900 pt-5">
+          <h3 class="font-serif text-xl font-bold text-forest-950">看重合一的敬拜</h3>
+          <p class="mt-3 text-sm leading-relaxed text-neutral-700">
+            雖有不同的文化及語言，但當我們共同向神獻上真誠、合一的敬拜時，神的心就得到最大的滿足，祂的名也得著最大的榮耀。
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Annual Themes 2007 - 2027 -->
+    <div class="mt-14">
+      <h2 class="font-serif text-2xl font-bold text-forest-950">歷年教會年度主題（2007–2027）</h2>
+      <div class="mt-6 grid gap-x-8 gap-y-2 border-y border-ivory-200 py-6 sm:grid-cols-2 lg:grid-cols-3 text-sm">
+        <div class="py-1.5"><span class="font-mono font-bold text-cinnabar-700">2027</span><span class="ml-3 font-semibold text-forest-950">我們賴以維生的故事</span></div>
+        <div class="py-1.5"><span class="font-mono font-bold text-cinnabar-700">2026</span><span class="ml-3 font-bold text-forest-950">投身使命的門徒（本年度）</span></div>
+        <div class="py-1.5"><span class="font-mono font-bold text-forest-800">2025</span><span class="ml-3 text-neutral-800">作主門徒 — 美麗良善的神，美麗良善的我們</span></div>
+        <div class="py-1.5"><span class="font-mono font-bold text-forest-800">2024</span><span class="ml-3 text-neutral-800">傳揚生命的主</span></div>
+        <div class="py-1.5"><span class="font-mono font-bold text-forest-800">2023</span><span class="ml-3 text-neutral-800">操練敬虔</span></div>
+        <div class="py-1.5"><span class="font-mono font-bold text-forest-800">2022</span><span class="ml-3 text-neutral-800">上帝在行動！</span></div>
+        <div class="py-1.5"><span class="font-mono font-bold text-forest-800">2021</span><span class="ml-3 text-neutral-800">更像基督</span></div>
+        <div class="py-1.5"><span class="font-mono font-bold text-forest-800">2020</span><span class="ml-3 text-neutral-800">勇敢！神子民</span></div>
+        <div class="py-1.5"><span class="font-mono font-bold text-forest-800">2019</span><span class="ml-3 text-neutral-800">恆久喜樂，專一順服</span></div>
+        <div class="py-1.5"><span class="font-mono font-bold text-forest-800">2018</span><span class="ml-3 text-neutral-800">為真實的國度而活</span></div>
+        <div class="py-1.5"><span class="font-mono font-bold text-forest-800">2017</span><span class="ml-3 text-neutral-800">先求祂的國</span></div>
+        <div class="py-1.5"><span class="font-mono font-bold text-forest-800">2016</span><span class="ml-3 text-neutral-800">意想不到的力量</span></div>
+        <div class="py-1.5"><span class="font-mono font-bold text-forest-800">2015</span><span class="ml-3 text-neutral-800">在恩典上成長</span></div>
+        <div class="py-1.5"><span class="font-mono font-bold text-forest-800">2014</span><span class="ml-3 text-neutral-800">有恩典、有真理</span></div>
+        <div class="py-1.5"><span class="font-mono font-bold text-forest-800">2013</span><span class="ml-3 text-neutral-800">發光社區、關懷社群</span></div>
+        <div class="py-1.5"><span class="font-mono font-bold text-forest-800">2012</span><span class="ml-3 text-neutral-800">興旺福音</span></div>
+        <div class="py-1.5"><span class="font-mono font-bold text-forest-800">2011</span><span class="ml-3 text-neutral-800">敬拜與事奉</span></div>
+        <div class="py-1.5"><span class="font-mono font-bold text-forest-800">2010</span><span class="ml-3 text-neutral-800">展翅上騰，熱心事主</span></div>
+        <div class="py-1.5"><span class="font-mono font-bold text-forest-800">2009</span><span class="ml-3 text-neutral-800">作主門徒</span></div>
+        <div class="py-1.5"><span class="font-mono font-bold text-forest-800">2008</span><span class="ml-3 text-neutral-800">同心建造，興旺神家</span></div>
+        <div class="py-1.5"><span class="font-mono font-bold text-forest-800">2007</span><span class="ml-3 text-neutral-800">成長與裝備</span></div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

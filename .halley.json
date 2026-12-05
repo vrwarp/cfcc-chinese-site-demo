@@ -3,19 +3,19 @@
     "fonts": [
       {
         "id": "sans",
-        "label": "System Sans (Body & Headings)",
+        "label": "Noto Sans TC (Body)",
         "className": "font-sans",
-        "cssFamily": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+        "cssFamily": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif"
       },
       {
         "id": "serif",
-        "label": "System Serif (Editorial Accent)",
+        "label": "Noto Serif TC (Editorial Headings)",
         "className": "font-serif",
-        "cssFamily": "ui-serif, Georgia, Cambria, \"Times New Roman\", Times, serif"
+        "cssFamily": "\"Noto Serif TC\", \"Songti TC\", Georgia, serif"
       },
       {
         "id": "mono",
-        "label": "System Mono (Labels & Dates)",
+        "label": "Mono (Dates & Labels)",
         "className": "font-mono",
         "cssFamily": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
       }
@@ -33,12 +33,14 @@
       { "id": "hero", "label": "Hero Headline", "className": "text-4xl sm:text-6xl" }
     ],
     "textColors": [
-      { "id": "ink", "label": "Ink (Default Text)", "className": "text-neutral-950", "swatch": "#0A0A0A" },
-      { "id": "charcoal", "label": "Charcoal", "className": "text-neutral-700", "swatch": "#404040" },
-      { "id": "muted", "label": "Muted Gray", "className": "text-neutral-600", "swatch": "#525252" },
-      { "id": "subtle", "label": "Subtle Gray", "className": "text-neutral-500", "swatch": "#737373" },
+      { "id": "forest-ink", "label": "Deep Forest Ink", "className": "text-forest-950", "swatch": "#1A2514" },
+      { "id": "forest", "label": "Heritage Forest", "className": "text-forest-900", "swatch": "#24331C" },
+      { "id": "cinnabar", "label": "Cinnabar Seal Red", "className": "text-cinnabar-700", "swatch": "#9B1B1B" },
+      { "id": "gold", "label": "Antique Gold", "className": "text-gold-500", "swatch": "#B88A44" },
+      { "id": "charcoal", "label": "Charcoal Body", "className": "text-neutral-700", "swatch": "#404040" },
+      { "id": "muted", "label": "Muted Stone", "className": "text-neutral-600", "swatch": "#525252" },
       { "id": "white", "label": "White (on dark)", "className": "text-white", "swatch": "#FFFFFF" },
-      { "id": "light-gray", "label": "Light Gray (on dark)", "className": "text-neutral-300", "swatch": "#D4D4D4" }
+      { "id": "ivory", "label": "Warm Ivory (on dark)", "className": "text-ivory-100", "swatch": "#F2EDE4" }
     ]
   }
 }

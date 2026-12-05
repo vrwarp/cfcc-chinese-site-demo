@@ -3,122 +3,212 @@ import { NAV_ITEMS, SITE } from '../data/site';
 import { url } from '../lib/url';
 
 const currentPath = Astro.url.pathname;
-const isActive = (href: string) => {
-  const target = url(href);
-  return currentPath === target || (href !== '/' && currentPath.startsWith(target + '/'));
+const isPathMatch = (href: string) => {
+  const cleanHref = href.split('?')[0];
+  const target = url(cleanHref);
+  return currentPath === target || (cleanHref !== '/' && currentPath.startsWith(target + '/'));
 };
+const isActive = (item: (typeof NAV_ITEMS)[number]) =>
+  isPathMatch(item.href) ||
+  Boolean(item.children?.some((child) => !child.external && isPathMatch(child.href)));
 ---
 
-<header class="sticky top-0 z-40 border-b border-white/10 bg-neutral-950/95 text-white backdrop-blur-md">
-  <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-    <a href={url('/')} class="inline-flex items-center gap-2.5 font-display text-base font-bold tracking-tight text-white hover:text-neutral-300 transition-colors">
-      <span class="inline-block h-2.5 w-2.5 rounded-full bg-white" aria-hidden="true"></span>
-      <span>{SITE.name}</span>
+<header class="sticky top-0 z-40 border-b border-ivory-200 bg-white/95 backdrop-blur">
+  <div class="mx-auto flex max-w-[1440px] items-stretch">
+    <!-- Left deep-forest brand panel (台北懷恩堂 inspired split header) -->
+    <a
+      href={url('/')}
+      class="flex shrink-0 items-center gap-3 bg-forest-900 px-4 py-3 text-white hover:bg-forest-800 transition-colors sm:px-6 lg:w-[29%] lg:px-8"
+    >
+      <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-sm bg-white p-1 shadow-xs">
+        <img
+          src={url('/images/branding/logo-mark.webp')}
+          alt={`${SITE.name} 標誌`}
+          class="h-8 w-8 object-contain"
+          width="32"
+          height="32"
+        />
+      </span>
+      <span class="leading-tight">
+        <span class="block font-serif text-base font-bold tracking-[0.14em] text-white sm:text-lg">
+          {SITE.name}
+        </span>
+        <span class="hidden text-[10px] tracking-[0.1em] text-ivory-200/80 uppercase sm:block" data-no-convert>
+          {SITE.englishName}
+        </span>
+      </span>
     </a>
 
-    <!-- Desktop Navigation -->
-    <nav class="hidden md:flex items-center gap-1 whitespace-nowrap" aria-label="Primary">
-      {NAV_ITEMS.map((item) => (
-        item.children ? (
-          <div class="relative group">
+    <!-- Right ivory/white navigation & utilities -->
+    <div class="flex flex-1 items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+      <!-- Desktop Navigation -->
+      <nav class="hidden xl:flex items-center gap-1 whitespace-nowrap" aria-label="主導覽">
+        {NAV_ITEMS.map((item) =>
+          item.children ? (
+            <div class="relative group">
+              <a
+                href={url(item.href)}
+                aria-current={isActive(item) ? 'page' : undefined}
+                class:list={[
+                  'inline-flex items-center gap-1 rounded-lg px-3 py-2 text-[15px] font-medium tracking-[0.04em] transition-colors',
+                  isActive(item)
+                    ? 'text-cinnabar-700 font-bold'
+                    : 'text-forest-950 hover:bg-ivory-100 hover:text-cinnabar-700',
+                ]}
+              >
+                <span>{item.label}</span>
+                <svg class="h-3.5 w-3.5 opacity-60 transition-transform group-hover:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+                </svg>
+              </a>
+              <div class="invisible opacity-0 translate-y-1 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:visible group-focus-within:opacity-100 group-focus-within:translate-y-0 transition-all duration-150 absolute left-0 top-full pt-2 w-72 z-50 whitespace-normal">
+                <ul class="rounded-xl border border-ivory-200 bg-white p-2 shadow-xl">
+                  {item.children.map((child) => (
+                    <li>
+                      <a
+                        href={child.external ? child.href : url(child.href)}
+                        target={child.external ? '_blank' : undefined}
+                        rel={child.external ? 'noopener noreferrer' : undefined}
+                        class="block rounded-lg px-3.5 py-2.5 hover:bg-ivory-100 transition-colors"
+                      >
+                        <div class="text-sm font-bold text-forest-950 flex items-center justify-between gap-2">
+                          <span>{child.label}</span>
+                          {child.external && <span class="text-xs text-neutral-400" aria-hidden="true">↗</span>}
+                        </div>
+                        {child.description && (
+                          <div class="text-xs text-neutral-600 mt-0.5 leading-snug">{child.description}</div>
+                        )}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          ) : (
             <a
               href={url(item.href)}
-              aria-current={isActive(item.href) ? 'page' : undefined}
+              aria-current={isActive(item) ? 'page' : undefined}
               class:list={[
-                'inline-flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium transition-colors',
-                isActive(item.href)
-                  ? 'text-white'
-                  : 'text-neutral-300 hover:bg-white/10 hover:text-white',
+                'rounded-lg px-3 py-2 text-[15px] font-medium tracking-[0.04em] transition-colors',
+                isActive(item)
+                  ? 'text-cinnabar-700 font-bold'
+                  : 'text-forest-950 hover:bg-ivory-100 hover:text-cinnabar-700',
               ]}
             >
-              <span>{item.label}</span>
-              <svg class="h-3.5 w-3.5 opacity-60 transition-transform group-hover:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
-              </svg>
+              {item.label}
             </a>
-            <div class="invisible opacity-0 translate-y-1 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:visible group-focus-within:opacity-100 group-focus-within:translate-y-0 transition-all duration-150 absolute left-0 top-full pt-2 w-64 z-50 whitespace-normal">
-              <ul class="rounded-xl border border-white/15 bg-neutral-900 p-2 shadow-2xl">
-                {item.children.map((child) => (
-                  <li>
-                    <a
-                      href={url(child.href)}
-                      class="block rounded-lg px-3 py-2.5 hover:bg-white/10 transition-colors"
-                    >
-                      <div class="text-sm font-semibold text-white">{child.label}</div>
-                      {child.description && (
-                        <div class="text-xs text-neutral-400 mt-0.5">{child.description}</div>
-                      )}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        ) : (
-          <a
-            href={url(item.href)}
-            aria-current={isActive(item.href) ? 'page' : undefined}
-            class:list={[
-              'rounded-lg px-3 py-2 text-sm font-medium transition-colors',
-              isActive(item.href)
-                ? 'text-white'
-                : 'text-neutral-300 hover:bg-white/10 hover:text-white',
-            ]}
+          )
+        )}
+      </nav>
+
+      <!-- Utility Controls: Search, 繁/简, 字體 小中大, Calm Bordered 奉獻 -->
+      <div class="ml-auto flex items-center gap-2">
+        <button
+          type="button"
+          data-open-search
+          class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-ivory-200 text-forest-900 hover:bg-ivory-100 transition-colors"
+          aria-label="搜尋全站內容"
+        >
+          <svg class="h-4.5 w-4.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+          </svg>
+        </button>
+
+        <!-- 繁 / 简 Toggle -->
+        <div
+          class="hidden sm:flex items-center rounded-lg border border-ivory-200 bg-ivory-50 p-0.5 text-xs font-semibold"
+          role="group"
+          aria-label="繁體簡體切換"
+          data-no-convert
+        >
+          <button
+            type="button"
+            data-script-btn="zh-Hant"
+            aria-pressed="true"
+            class="rounded bg-forest-900 px-2 py-1 text-white transition-colors"
           >
-            {item.label}
-          </a>
-        )
-      ))}
-    </nav>
+            繁
+          </button>
+          <button
+            type="button"
+            data-script-btn="zh-Hans"
+            aria-pressed="false"
+            class="rounded px-2 py-1 text-neutral-700 hover:bg-ivory-200 transition-colors"
+          >
+            简
+          </button>
+        </div>
 
-    <!-- Actions -->
-    <div class="flex items-center gap-2">
-      <button
-        type="button"
-        data-open-search
-        class="inline-flex items-center justify-center rounded-lg p-2 text-neutral-300 hover:bg-white/10 hover:text-white transition-colors"
-        aria-label="Search site"
-      >
-        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
-        </svg>
-      </button>
+        <!-- Senior-friendly 字體 小 中 大 Toggle -->
+        <div
+          class="hidden md:flex items-center gap-0.5 rounded-lg border border-ivory-200 bg-ivory-50 px-2 py-1 text-xs"
+          role="group"
+          aria-label="字體大小調整"
+        >
+          <span class="mr-1 font-medium text-neutral-600">字體</span>
+          <button
+            type="button"
+            data-text-scale-btn="sm"
+            aria-pressed="false"
+            class="rounded px-1.5 py-0.5 text-neutral-700 hover:bg-ivory-200 transition-colors"
+          >
+            小
+          </button>
+          <button
+            type="button"
+            data-text-scale-btn="md"
+            aria-pressed="true"
+            class="rounded bg-forest-900 px-1.5 py-0.5 font-semibold text-white transition-colors"
+          >
+            中
+          </button>
+          <button
+            type="button"
+            data-text-scale-btn="lg"
+            aria-pressed="false"
+            class="rounded px-1.5 py-0.5 font-bold text-neutral-700 hover:bg-ivory-200 transition-colors"
+          >
+            大
+          </button>
+        </div>
 
-      <a
-        href={url('/contact')}
-        class="hidden sm:inline-flex items-center whitespace-nowrap rounded-lg bg-white px-4 py-2 text-sm font-semibold text-neutral-950 hover:bg-neutral-200 transition-colors"
-      >
-        Get in Touch
-      </a>
+        <!-- Calm bordered 奉獻 CTA (per cohort consensus) -->
+        <a
+          href={url('/offering')}
+          class="hidden sm:inline-flex items-center whitespace-nowrap rounded-lg border border-cinnabar-700/70 bg-white px-4 py-1.5 text-sm font-semibold tracking-[0.1em] text-cinnabar-800 hover:bg-cinnabar-700 hover:text-white transition-colors"
+        >
+          奉獻
+        </a>
 
-      <button
-        type="button"
-        id="mobile-menu-open"
-        class="md:hidden inline-flex items-center justify-center rounded-lg p-2 text-neutral-200 hover:bg-white/10 hover:text-white"
-        aria-label="Open navigation menu"
-        aria-controls="mobile-nav-dialog"
-      >
-        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
-        </svg>
-      </button>
+        <button
+          type="button"
+          id="mobile-menu-open"
+          class="xl:hidden inline-flex h-9 w-9 items-center justify-center rounded-lg border border-ivory-200 text-forest-900 hover:bg-ivory-100"
+          aria-label="開啟導覽選單"
+          aria-controls="mobile-nav-dialog"
+        >
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+          </svg>
+        </button>
+      </div>
     </div>
   </div>
 </header>
 
-<!-- Mobile Navigation Dialog -->
+<!-- Mobile Navigation Dialog (Deep Forest + Gold Hairlines) -->
 <dialog
   id="mobile-nav-dialog"
-  class="m-0 ml-auto h-full max-h-full w-full max-w-sm bg-neutral-950 text-white p-0 backdrop:bg-black/70 backdrop:backdrop-blur-xs"
+  class="m-0 ml-auto h-full max-h-full w-full max-w-sm bg-forest-950 text-white p-0 backdrop:bg-black/70 backdrop:backdrop-blur-xs"
 >
   <div class="flex h-full flex-col overflow-y-auto p-6">
-    <div class="flex items-center justify-between border-b border-white/10 pb-4">
-      <span class="font-display text-lg font-bold tracking-tight">Menu</span>
+    <div class="flex items-center justify-between border-b border-gold-400/25 pb-4">
+      <span class="font-serif text-lg font-bold tracking-[0.12em]">{SITE.name}</span>
       <button
         type="button"
         id="mobile-menu-close"
-        class="rounded-lg p-2 text-neutral-300 hover:bg-white/10 hover:text-white"
-        aria-label="Close navigation menu"
+        class="rounded-lg p-2 text-ivory-200 hover:bg-white/10 hover:text-white"
+        aria-label="關閉導覽選單"
       >
         <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
@@ -126,22 +216,27 @@ const isActive = (href: string) => {
       </button>
     </div>
 
-    <nav class="mt-6 flex-1 space-y-2" aria-label="Mobile navigation">
-      {NAV_ITEMS.map((item) => (
+    <nav class="mt-5 flex-1 divide-y divide-gold-400/15" aria-label="行動版導覽">
+      <a href={url('/')} class="block py-3.5 font-serif text-base font-semibold tracking-wider text-white hover:text-gold-400">
+        首頁
+      </a>
+      {NAV_ITEMS.map((item) =>
         item.children ? (
-          <details class="group rounded-lg bg-white/5">
-            <summary class="flex cursor-pointer items-center justify-between px-4 py-3 text-base font-semibold text-white list-none">
+          <details class="group py-1">
+            <summary class="flex cursor-pointer items-center justify-between py-2.5 font-serif text-base font-semibold tracking-wider text-white list-none">
               <span>{item.label}</span>
-              <svg class="h-4 w-4 text-neutral-400 transition-transform group-open:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <svg class="h-4 w-4 text-gold-400 transition-transform group-open:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                 <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
               </svg>
             </summary>
-            <ul class="space-y-1 px-3 pb-3">
+            <ul class="space-y-1 pb-3 pl-3">
               {item.children.map((child) => (
                 <li>
                   <a
-                    href={url(child.href)}
-                    class="block rounded-md px-3 py-2 text-sm text-neutral-300 hover:bg-white/10 hover:text-white"
+                    href={child.external ? child.href : url(child.href)}
+                    target={child.external ? '_blank' : undefined}
+                    rel={child.external ? 'noopener noreferrer' : undefined}
+                    class="block rounded-md px-3 py-2 text-sm text-ivory-200 hover:bg-white/10 hover:text-white"
                   >
                     {child.label}
                   </a>
@@ -152,23 +247,43 @@ const isActive = (href: string) => {
         ) : (
           <a
             href={url(item.href)}
-            class="block rounded-lg bg-white/5 px-4 py-3 text-base font-semibold text-white hover:bg-white/10"
+            class="block py-3.5 font-serif text-base font-semibold tracking-wider text-white hover:text-gold-400"
           >
             {item.label}
           </a>
         )
-      ))}
+      )}
     </nav>
 
-    <div class="mt-6 border-t border-white/10 pt-6 space-y-3">
+    <!-- Mobile 繁/简 + 字體大小 + 奉獻 -->
+    <div class="mt-6 space-y-3 border-t border-gold-400/25 pt-5">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center rounded-lg border border-white/20 bg-white/5 p-1 text-xs font-semibold" data-no-convert>
+          <button type="button" data-script-btn="zh-Hant" data-theme="dark" aria-pressed="true" class="rounded bg-forest-900 px-3 py-1 text-white">繁體</button>
+          <button type="button" data-script-btn="zh-Hans" data-theme="dark" aria-pressed="false" class="rounded px-3 py-1 text-ivory-200">简体</button>
+        </div>
+        <div class="flex items-center gap-1 rounded-lg border border-white/20 bg-white/5 px-2 py-1 text-xs">
+          <span class="text-ivory-200/80">字體</span>
+          <button type="button" data-text-scale-btn="sm" data-theme="dark" aria-pressed="false" class="rounded px-2 py-0.5 text-ivory-200">小</button>
+          <button type="button" data-text-scale-btn="md" data-theme="dark" aria-pressed="true" class="rounded bg-forest-900 px-2 py-0.5 text-white">中</button>
+          <button type="button" data-text-scale-btn="lg" data-theme="dark" aria-pressed="false" class="rounded px-2 py-0.5 font-bold text-ivory-200">大</button>
+        </div>
+      </div>
+
       <a
-        href={url('/contact')}
-        class="block w-full rounded-lg bg-white px-4 py-3 text-center text-sm font-semibold text-neutral-950 hover:bg-neutral-200"
+        href={url('/about/new-here')}
+        class="block w-full rounded-lg bg-ivory-50 px-4 py-3 text-center text-sm font-bold text-forest-950 hover:bg-white"
       >
-        Get in Touch
+        第一次來？新朋友指南
       </a>
-      <p class="text-center text-xs text-neutral-400">
-        {SITE.hours} &bull; {SITE.address.full}
+      <a
+        href={url('/offering')}
+        class="block w-full rounded-lg border border-gold-400/60 bg-cinnabar-700 px-4 py-2.5 text-center text-sm font-semibold tracking-wider text-white hover:bg-cinnabar-800"
+      >
+        奉獻說明
+      </a>
+      <p class="pt-1 text-center text-xs text-ivory-200/70">
+        {SITE.worship.serviceTime} &bull; {SITE.address.full}
       </p>
     </div>
   </div>

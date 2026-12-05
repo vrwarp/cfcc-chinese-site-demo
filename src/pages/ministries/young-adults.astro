@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { url } from '../../lib/url';
+---
+
+<BaseLayout
+  title="大學生 / 職青團契"
+  description="中華歸主海沃教會提摩太青年團契：每週五晚間 7:30 PM–9:00 PM 聚會，陪伴灣區職場青年、大學生與研究生研讀聖經、建立真實友誼。"
+>
+  <PageHeader
+    eyebrow="‖ 提摩太青年團契 ‖"
+    sealText="職青"
+    watermark="Youth"
+    backgroundImage="/images/home/bbq.webp"
+    breadcrumbs={[{ label: '小組團契', href: '/ministries/adults' }, { label: '大學生 / 職青團契' }]}
+  >
+    大學生 / 職青團契（提摩太團契）
+    <Fragment slot="subtitle">
+      每週五晚間 7:30 PM – 9:00 PM（新大堂 201 室），陪伴灣區求學與打拚的年輕朋友同行。
+    </Fragment>
+  </PageHeader>
+
+  <section class="mx-auto max-w-[1060px] px-4 py-14 sm:px-6">
+    <div class="grid gap-10 lg:grid-cols-12">
+      <div class="space-y-5 lg:col-span-7">
+        <h2 class="font-serif text-3xl font-bold text-forest-950">團契介紹</h2>
+        <p class="text-base leading-[1.9] text-neutral-800">
+          提摩太青年團契是一群年輕人聚集在一起的溫暖群體，對象主要為灣區職場青年、大學生及研究生。我們一起研讀神的話語，一起分享見證和生活，一起歡笑與彼此扶持。
+        </p>
+        <p class="text-base leading-[1.9] text-neutral-800">
+          團契聚會以查經分享為主，在交流中彼此以生命影響生命；此外也定期安排電影欣賞、感恩見證分享、信仰問答、慶生會、團康活動、戶外踏青與 Potluck 聚餐，讓初來灣區的朋友都能輕鬆融入、建立真誠的友誼。
+        </p>
+
+        <div class="border-l-2 border-cinnabar-700 pl-5 text-sm text-neutral-700">
+          <p class="font-bold text-forest-950">聚會時間與地點</p>
+          <p class="mt-1">每週五 7:30 PM – 9:00 PM · 新大堂 201 室</p>
+          <p class="mt-2">
+            歡迎直接前來或 <a href={url('/contact')} class="font-semibold text-cinnabar-700">聯絡教會同工</a> 詢問本週主題！
+          </p>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <img
+          src={url('/images/home/bbq.webp')}
+          alt="大學生與職青團契戶外烤肉活動"
+          class="w-full rounded-xl border border-ivory-200 object-cover shadow-sm"
+        />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

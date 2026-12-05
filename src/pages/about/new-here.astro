@@ -1,0 +1,133 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { SITE } from '../../data/site';
+import { url } from '../../lib/url';
+---
+
+<BaseLayout
+  title="新朋友指南"
+  description="第一次來到中華歸主海沃教會？了解週日 11:15 AM 中文主日聚會流程、免費停車場、兒童看顧與各年齡層團契資訊。"
+>
+  <PageHeader
+    eyebrow="‖ 歡迎初次來訪 ‖"
+    sealText="歡迎"
+    watermark="Welcome"
+    backgroundImage="/images/home/thanksgiving.webp"
+    breadcrumbs={[{ label: '關於我們', href: '/about/our-story' }, { label: '新朋友指南' }]}
+  >
+    新朋友指南
+    <Fragment slot="subtitle">
+      不論各種信仰與背景，都不能叫我們與神的愛隔絕。無論您是否認識基督信仰，都誠摯歡迎您週末輕鬆來坐坐！
+    </Fragment>
+  </PageHeader>
+
+  <section class="mx-auto max-w-[1060px] px-4 py-14 sm:px-6">
+    <!-- Warm welcome -->
+    <div class="grid gap-10 lg:grid-cols-12">
+      <div class="space-y-5 lg:col-span-7">
+        <h2 class="font-serif text-3xl font-bold text-forest-950">歡迎您的來訪！</h2>
+        <p class="text-base leading-[1.9] text-neutral-800">
+          歡迎您來到中華歸主海沃教會（Chinese For Christ Church of Hayward）。我們致力於在 Hayward、Castro Valley、San Leandro、Fremont、Union City、Dublin 與 Pleasanton 一帶同心服事敬拜神，並與鄰舍分享耶穌基督的福音與愛。
+        </p>
+        <p class="text-base leading-[1.9] text-neutral-800">
+          海沃教會是一間注重神話語、彼此相愛、關心家庭與社區的華人教會。不論您剛搬來灣區、對信仰感到好奇，或是正在尋找屬靈的家，我們都樂意成為您的朋友，與您同行。
+        </p>
+      </div>
+
+      <!-- Quick facts box -->
+      <div class="rounded-xl border border-ivory-200 bg-white p-6 shadow-sm lg:col-span-5">
+        <p class="text-xs font-semibold tracking-[0.18em] text-cinnabar-700">首次到訪必看</p>
+        <dl class="mt-4 divide-y divide-ivory-200 text-sm">
+          <div class="py-3">
+            <dt class="font-semibold text-forest-700">推薦聚會時間</dt>
+            <dd class="mt-1 font-bold text-forest-950">每週日 11:15 AM – 12:30 PM（中文主日崇拜）</dd>
+            <dd class="mt-0.5 text-neutral-600">約 75 分鐘，含詩歌與聖經信息分享，無需任何準備。</dd>
+          </div>
+          <div class="py-3">
+            <dt class="font-semibold text-forest-700">教會地址</dt>
+            <dd class="mt-1 font-bold text-forest-950">{SITE.address.full}</dd>
+            <dd class="mt-1"><a href={url('/about/location-parking')} class="font-semibold text-cinnabar-700">免費停車場與導航指引 →</a></dd>
+          </div>
+          <div class="py-3">
+            <dt class="font-semibold text-forest-700">穿著與費用</dt>
+            <dd class="mt-1 text-neutral-700">穿著輕鬆舒適即可，聚會完全免費，新朋友無需奉獻。</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+
+    <!-- Native <details> FAQ accordions -->
+    <div class="mt-14">
+      <h2 class="font-serif text-2xl font-bold text-forest-950">初次來訪常見問題</h2>
+      <div class="mt-5 space-y-3">
+        <details open class="group rounded-xl border border-ivory-200 bg-white p-5">
+          <summary class="flex cursor-pointer items-center justify-between font-serif text-lg font-bold text-forest-950 list-none">
+            <span>抵達教會時，有人會接待我們嗎？</span>
+            <span class="text-cinnabar-700 transition-transform group-open:rotate-45">+</span>
+          </summary>
+          <p class="mt-3 text-sm leading-relaxed text-neutral-700">
+            有的！進入敬拜主堂大門處，您會看到穿著紅色背心的招待同工。歡迎在迎新櫃檯留下聯絡方式，崇拜結束後我們將親切介紹您與家人，牧者也會為您祝福禱告，並有接待同工陪伴交流用餐。
+          </p>
+        </details>
+
+        <details class="group rounded-xl border border-ivory-200 bg-white p-5">
+          <summary class="flex cursor-pointer items-center justify-between font-serif text-lg font-bold text-forest-950 list-none">
+            <span>帶孩子一起來怎麼辦？有幼兒照護與兒童課程嗎？</span>
+            <span class="text-cinnabar-700 transition-transform group-open:rotate-45">+</span>
+          </summary>
+          <p class="mt-3 text-sm leading-relaxed text-neutral-700">
+            非常歡迎您帶孩子一同前來！每週日 9:30 AM – 12:30 PM 我們同步提供育嬰室（嬰幼看顧）與兒童教會（兒童中心 207 室）。5–11 歲的孩子請至副堂辦理報到註冊，方便同工隨時與父母保持聯繫。詳見 <a href={url('/ministries/kids')} class="font-semibold text-cinnabar-700">兒童事工</a>。
+          </p>
+        </details>
+
+        <details class="group rounded-xl border border-ivory-200 bg-white p-5">
+          <summary class="flex cursor-pointer items-center justify-between font-serif text-lg font-bold text-forest-950 list-none">
+            <span>停車方便嗎？應該停在哪裡？</span>
+            <span class="text-cinnabar-700 transition-transform group-open:rotate-45">+</span>
+          </summary>
+          <p class="mt-3 text-sm leading-relaxed text-neutral-700">
+            教會大堂正門入口（A 停車場）特別保留給<strong>初次來訪的新朋友與年長者</strong>！您也可停在教會側後方（B 停車場）、鄰近佳美停車場（C 停車場）或周邊街道。請注意勿停放於 Amtrak 火車站專用停車場。詳見 <a href={url('/about/location-parking')} class="font-semibold text-cinnabar-700">完整停車指引</a>。
+          </p>
+        </details>
+
+        <details class="group rounded-xl border border-ivory-200 bg-white p-5">
+          <summary class="flex cursor-pointer items-center justify-between font-serif text-lg font-bold text-forest-950 list-none">
+            <span>我還不是基督徒，聚會時需要做什麼嗎？</span>
+            <span class="text-cinnabar-700 transition-transform group-open:rotate-45">+</span>
+          </summary>
+          <p class="mt-3 text-sm leading-relaxed text-neutral-700">
+            完全不需要有壓力！您可以自在地坐著聆聽詩歌與講道，不需要攜帶聖經（現場與螢幕皆有經文），也不必勉強參與禱告或奉獻。我們非常高興能認識您。
+          </p>
+        </details>
+      </div>
+    </div>
+
+    <!-- Quick Fellowship Directory -->
+    <div class="mt-14">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <h2 class="font-serif text-2xl font-bold text-forest-950">各年齡與地區小組團契</h2>
+        <a href={url('/ministries/adults')} class="text-sm font-bold text-cinnabar-700">瀏覽完整團契介紹 →</a>
+      </div>
+      <div class="mt-5 overflow-x-auto rounded-xl border border-ivory-200 bg-white">
+        <table class="w-full text-left text-sm">
+          <thead class="border-b border-ivory-200 bg-ivory-100/70 text-xs font-bold tracking-wider text-forest-900">
+            <tr>
+              <th class="px-5 py-3.5">團契 / 小組</th>
+              <th class="px-5 py-3.5">聚會時間與地點</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-ivory-200 text-neutral-800">
+            <tr><td class="px-5 py-3.5 font-semibold text-forest-950">提摩太團契（大學生 / 職青）</td><td class="px-5 py-3.5">每週五 7:30 PM – 9:00 PM · 新大堂 201 室</td></tr>
+            <tr><td class="px-5 py-3.5 font-semibold text-forest-950">茁壯團契（青少年家庭）</td><td class="px-5 py-3.5">每月第三週六 5:30 PM – 8:30 PM · 副堂</td></tr>
+            <tr><td class="px-5 py-3.5 font-semibold text-forest-950">迦勒團契（65 歲以上長者）</td><td class="px-5 py-3.5">每月第二週日 12:45 PM · 107 室；前兩週四 10:00 AM Zoom 查經</td></tr>
+            <tr><td class="px-5 py-3.5 font-semibold text-forest-950">姊妹更新團契</td><td class="px-5 py-3.5">每週二 10:00 AM – 12:00 PM · Zoom</td></tr>
+            <tr><td class="px-5 py-3.5 font-semibold text-forest-950">以斯拉查經團契</td><td class="px-5 py-3.5">每週五 7:30 PM – 9:00 PM · 新大堂 202 室 + Zoom</td></tr>
+            <tr><td class="px-5 py-3.5 font-semibold text-forest-950">餐館福音團契</td><td class="px-5 py-3.5">每週三 10:00 PM · 新大堂 107 室</td></tr>
+            <tr><td class="px-5 py-3.5 font-semibold text-forest-950">東灣分區小組（Hayward / Oakland / Castro Valley / Pleasanton）</td><td class="px-5 py-3.5">每月固定週六聚會（副堂、家庭輪流或 Zoom）</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

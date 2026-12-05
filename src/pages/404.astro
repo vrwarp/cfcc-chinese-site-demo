@@ -1,41 +1,31 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHeader from '../components/PageHeader.astro';
 import { url } from '../lib/url';
 ---
 
 <BaseLayout
-  title="Page Not Found"
-  description="The page you requested could not be found on this website."
+  title="找不到頁面"
+  description="您所尋找的頁面不存在或已移動，歡迎回到中華歸主海沃教會首頁瀏覽最新聚會、講道錄音與靈修文章。"
   indexable={false}
 >
-  <PageHeader>
-    Page Not Found
-    <Fragment slot="eyebrow">404</Fragment>
-    <Fragment slot="subtitle">
-      We could not find the page you were looking for. It may have moved or been updated.
-    </Fragment>
-  </PageHeader>
-
-  <section class="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
-    <div class="border-l-2 border-neutral-950 pl-6 space-y-4">
-      <p class="text-base leading-relaxed text-neutral-700">
-        Head back to the home page or browse our latest updates:
-      </p>
-      <div class="flex flex-wrap gap-3 pt-2">
-        <a
-          href={url('/')}
-          class="inline-flex items-center rounded-lg bg-neutral-950 px-5 py-2.5 text-sm font-semibold text-white hover:bg-neutral-800 transition-colors"
-        >
-          Back to Home
-        </a>
-        <a
-          href={url('/updates')}
-          class="inline-flex items-center rounded-lg border border-neutral-300 px-5 py-2.5 text-sm font-semibold text-neutral-800 hover:bg-neutral-100 transition-colors"
-        >
-          Browse Updates
-        </a>
-      </div>
+  <section class="mx-auto max-w-2xl px-6 py-24 text-center">
+    <div class="seal-stamp mx-auto flex h-16 w-16 items-center justify-center rounded-sm bg-cinnabar-700 font-serif text-lg font-bold text-white">
+      404
+    </div>
+    <h1 class="mt-6 font-serif text-3xl font-bold text-forest-950 sm:text-4xl">找不到您要瀏覽的頁面</h1>
+    <p class="mt-4 text-base leading-relaxed text-neutral-700">
+      此頁面可能已移動或連結有誤。您可以返回首頁，或直接前往講道錄音、海沃園地與教會活動專區。
+    </p>
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <a href={url('/')} class="rounded-lg bg-forest-900 px-6 py-3 text-sm font-semibold text-white hover:bg-forest-800 transition-colors">
+        返回首頁
+      </a>
+      <a href={url('/sermons')} class="rounded-lg border border-ivory-200 bg-white px-6 py-3 text-sm font-semibold text-forest-950 hover:bg-ivory-100 transition-colors">
+        講道錄音
+      </a>
+      <a href={url('/garden')} class="rounded-lg border border-ivory-200 bg-white px-6 py-3 text-sm font-semibold text-forest-950 hover:bg-ivory-100 transition-colors">
+        海沃園地
+      </a>
     </div>
   </section>
 </BaseLayout>

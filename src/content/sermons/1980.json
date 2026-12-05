@@ -1,0 +1,27 @@
+{
+  "year": 1980,
+  "title": "證道錄音 — 1980",
+  "youtubeChannelUrl": "https://www.youtube.com/@CFCCHayard/streams",
+  "items": [
+    {
+      "date": "1980-10-19",
+      "title": "祂使我的靈魂甦醒(unavailable)",
+      "service": "主日崇拜",
+      "speaker": "周淑慧牧師"
+    },
+    {
+      "date": "1980-03-23",
+      "title": "我們的神(3)",
+      "service": "主日崇拜",
+      "speaker": "焦源濂牧師",
+      "audioUrl": "https://s3-us-west-1.amazonaws.com/chinese-church/restructure_sermon/1980/1980-03-23RevChiu.mp3"
+    },
+    {
+      "date": "1980-03-16",
+      "title": "我們的神(2)",
+      "service": "主日崇拜",
+      "speaker": "焦源濂牧師",
+      "audioUrl": "https://s3-us-west-1.amazonaws.com/chinese-church/restructure_sermon/1980/1980-03-16Revchiu.mp3"
+    }
+  ]
+}

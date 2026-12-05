@@ -1,0 +1,199 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import YouTubeEmbed from '../../components/YouTubeEmbed.astro';
+import { SITE } from '../../data/site';
+import { url } from '../../lib/url';
+
+const allYears = (await getCollection('sermons')).sort((a, b) => b.data.year - a.data.year);
+const latest = allYears[0];
+const totalSermons = allYears.reduce((sum, y) => sum + y.data.items.length, 0);
+const recentPills = allYears.slice(0, 8);
+const latestSermon = latest?.data.items[0];
+---
+
+<BaseLayout
+  title="講道錄音"
+  description={`中華歸主海沃教會完整證道錄音典藏（1980–${latest?.data.year ?? 2026}），收錄 ${totalSermons} 篇主日講道 MP3 線上收聽、YouTube 錄影與講義 PDF 下載。`}
+>
+  <PageHeader
+    eyebrow={`‖ 1980–${latest?.data.year ?? 2026} 完整講道典藏 · 共 ${totalSermons} 篇 ‖`}
+    sealText={String(latest?.data.year ?? 2026)}
+    watermark="Sermon"
+    breadcrumbs={[{ label: '講道錄音' }]}
+  >
+    證道錄音
+    <Fragment slot="subtitle">
+      {latest?.data.theme ? `本年度主題：${latest.data.theme}。` : ''}線上重溫歷年主日講道錄音、錄影與講道講義。
+    </Fragment>
+  </PageHeader>
+
+  <section class="mx-auto max-w-[1240px] px-4 py-12 sm:px-6">
+    <!-- Year selector bar -->
+    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-ivory-200 pb-6">
+      <div class="flex flex-wrap items-center gap-2">
+        {recentPills.map((yr, idx) => (
+          <a
+            href={url(`/sermons/${yr.data.year}`)}
+            class:list={[
+              'rounded-lg px-3.5 py-2 text-sm font-bold transition-colors',
+              idx === 0
+                ? 'bg-forest-900 text-white'
+                : 'border border-ivory-200 bg-white text-forest-950 hover:border-forest-900 hover:bg-ivory-100',
+            ]}
+          >
+            {yr.data.year}
+          </a>
+        ))}
+        <a
+          href="#all-years"
+          class="rounded-lg border border-ivory-200 bg-ivory-100 px-3.5 py-2 text-sm font-semibold text-forest-900 hover:bg-ivory-200 transition-colors"
+        >
+          歷年典藏（1980–{allYears[allYears.length - 1]?.data.year}）↓
+        </a>
+      </div>
+
+      <a
+        href={SITE.social.youtubeLive}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 rounded-lg border border-gold-500/70 bg-white px-4 py-2 text-sm font-bold text-forest-950 hover:bg-ivory-100 transition-colors"
+      >
+        <span>主日講道錄影頻道 (YouTube) ↗</span>
+      </a>
+    </div>
+
+    <!-- Featured Latest Sermon -->
+    {latest && latestSermon && (
+      <div class="mt-8 grid items-center gap-8 rounded-xl border border-ivory-200 bg-white p-6 shadow-xs lg:grid-cols-12">
+        <div class="lg:col-span-6">
+          {latest.data.featuredYoutubeId ? (
+            <YouTubeEmbed youtubeId={latest.data.featuredYoutubeId} title={latestSermon.title} />
+          ) : (
+            <img
+              src={url('/images/home/worship.webp')}
+              alt={latestSermon.title}
+              class="aspect-video w-full rounded-xl object-cover"
+            />
+          )}
+        </div>
+        <div class="lg:col-span-6">
+          <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
+            <span class="rounded bg-cinnabar-700 px-2.5 py-1 text-white">最新主日講道</span>
+            <span class="font-mono text-neutral-600">{latestSermon.date}</span>
+          </div>
+          <h2 class="mt-3 font-serif text-3xl font-bold text-forest-950">{latestSermon.title}</h2>
+          {latestSermon.scripture && (
+            <p class="mt-2 text-base text-neutral-700">經文：{latestSermon.scripture}</p>
+          )}
+          {latestSermon.speaker && (
+            <p class="mt-1 text-sm font-semibold text-forest-800">講員：{latestSermon.speaker}</p>
+          )}
+
+          {latestSermon.audioUrl && (
+            <div class="mt-5">
+              <audio controls preload="none" class="w-full h-10">
+                <source src={latestSermon.audioUrl} type="audio/mpeg" />
+              </audio>
+            </div>
+          )}
+
+          <div class="mt-5 flex flex-wrap gap-3">
+            <a
+              href={url(`/sermons/${latest.data.year}`)}
+              class="inline-flex items-center gap-2 rounded-lg bg-forest-900 px-5 py-2.5 text-sm font-bold text-white hover:bg-forest-800 transition-colors"
+            >
+              <span>查看 {latest.data.year} 年全部講道（{latest.data.items.length} 篇）→</span>
+            </a>
+            {latestSermon.pdfUrl && (
+              <a
+                href={latestSermon.pdfUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 rounded-lg border border-ivory-200 bg-ivory-50 px-4 py-2.5 text-sm font-semibold text-forest-950 hover:bg-ivory-100 transition-colors"
+              >
+                <span>下載講義 PDF</span>
+              </a>
+            )}
+          </div>
+        </div>
+      </div>
+    )}
+
+    <!-- Recent 12 sermons from latest year -->
+    {latest && (
+      <div class="mt-12">
+        <div class="flex items-end justify-between border-b border-ivory-200 pb-3">
+          <h2 class="font-serif text-2xl font-bold text-forest-950">{latest.data.year} 年近期講道</h2>
+          <a href={url(`/sermons/${latest.data.year}`)} class="text-sm font-bold text-cinnabar-700">
+            瀏覽完整 {latest.data.year} 年列表 →
+          </a>
+        </div>
+        <div class="divide-y divide-ivory-200 border-b border-ivory-200">
+          {latest.data.items.slice(0, 10).map((item) => (
+            <div class="grid items-center gap-4 py-4 lg:grid-cols-12">
+              <div class="font-mono text-sm font-semibold text-forest-700 lg:col-span-2">{item.date}</div>
+              <div class="lg:col-span-4">
+                <h3 class="font-serif text-lg font-bold text-forest-950">{item.title}</h3>
+                <p class="mt-0.5 text-xs text-neutral-600">
+                  {item.scripture && <span>{item.scripture}</span>}
+                  {item.scripture && item.speaker && <span class="mx-1.5">·</span>}
+                  {item.speaker && <span class="font-semibold text-forest-800">{item.speaker}</span>}
+                </p>
+              </div>
+              <div class="lg:col-span-4">
+                {item.audioUrl ? (
+                  <audio controls preload="none" class="w-full h-9">
+                    <source src={item.audioUrl} type="audio/mpeg" />
+                  </audio>
+                ) : (
+                  <span class="text-xs text-neutral-500">無錄音檔</span>
+                )}
+              </div>
+              <div class="flex flex-wrap gap-2 lg:col-span-2 lg:justify-end">
+                {item.pdfUrl && (
+                  <a
+                    href={item.pdfUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="rounded-md border border-ivory-200 bg-white px-3 py-1.5 text-xs font-bold text-forest-900 hover:bg-ivory-100"
+                  >
+                    講義 PDF
+                  </a>
+                )}
+                {item.youtubeId && (
+                  <a
+                    href={`https://www.youtube.com/watch?v=${item.youtubeId}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="rounded-md bg-cinnabar-700 px-3 py-1.5 text-xs font-bold text-white hover:bg-cinnabar-800"
+                  >
+                    YouTube
+                  </a>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    )}
+
+    <!-- Complete 1980-2026 Archive Grid -->
+    <div id="all-years" class="mt-16">
+      <h2 class="font-serif text-2xl font-bold text-forest-950">歷年證道錄音典藏（1980–{latest?.data.year ?? 2026}）</h2>
+      <p class="mt-2 text-sm text-neutral-600">點選任一年份即可收聽該年度全部主日講道錄音與下載講義。</p>
+      <div class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8">
+        {allYears.map((yr) => (
+          <a
+            href={url(`/sermons/${yr.data.year}`)}
+            class="rounded-xl border border-ivory-200 bg-white px-4 py-3.5 text-center shadow-2xs hover:border-forest-900 hover:bg-ivory-100 transition-colors"
+          >
+            <div class="font-serif text-lg font-bold text-forest-950">{yr.data.year}</div>
+            <div class="mt-0.5 text-xs text-neutral-600">{yr.data.items.length} 篇</div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

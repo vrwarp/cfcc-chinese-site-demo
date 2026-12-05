@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title="奉獻"
+  description="中華歸主海沃教會奉獻說明：施比受更為有福，了解支票、現金及線上奉獻方式，支持教會事工與各地宣教。"
+>
+  <PageHeader
+    eyebrow="‖ 施比受更為有福 ‖"
+    sealText="奉獻"
+    watermark="Giving"
+    breadcrumbs={[{ label: '奉獻' }]}
+  >
+    奉獻說明
+    <Fragment slot="subtitle">
+      各人要隨本心所酌定的，不要作難，不要勉強，因為捐得樂意的人是神所喜愛的。（哥林多後書 9:7）
+    </Fragment>
+  </PageHeader>
+
+  <section class="mx-auto max-w-[1000px] px-4 py-14 sm:px-6">
+    <div class="grid gap-10 lg:grid-cols-12">
+      <div class="space-y-6 lg:col-span-7">
+        <h2 class="font-serif text-2xl font-bold text-forest-950">奉獻的意義</h2>
+        <p class="text-base leading-[1.9] text-neutral-800">
+          對基督徒而言，奉獻不單是金錢上的捐獻，更是全人生命對神的順服與交托，是出於感恩與愛心，並藉此與神同工，參與服事和建立神國度的一種生活實踐。這是一種甘心樂意的態度，表達對神的信靠，接受事奉神的職分。
+        </p>
+        <p class="text-base leading-[1.9] text-neutral-800">
+          您的奉獻不僅支持教會的各樣事工，也按教會憲章定期支持各地的宣教，幫助完成主所託付「傳福音到地極」的大使命（馬太福音 28:19–20）。教會會在公佈欄展示每月的奉獻細則供會眾參閱。
+        </p>
+        <blockquote class="border-l-2 border-gold-500 pl-5 text-sm leading-relaxed text-neutral-700">
+          「萬軍之耶和華說：你們要將當納的十分之一全然送入倉庫，使我家有糧，以此試試我，是否為你們敞開天上的窗戶，傾福與你們，甚至無處可容。」（瑪拉基書 3:10）
+        </blockquote>
+        <p class="text-sm text-neutral-600">
+          若您是第一次來訪的新朋友，聚會無需任何奉獻或費用，誠摯歡迎您輕鬆前來！
+        </p>
+      </div>
+
+      <div class="space-y-6 lg:col-span-5">
+        <div class="divide-y divide-ivory-200 border-y border-ivory-200">
+          <div class="py-5">
+            <h3 class="font-serif text-lg font-bold text-forest-950">支票或現金奉獻</h3>
+            <p class="mt-2 text-sm leading-relaxed text-neutral-700">
+              支票抬頭請寫 <strong class="text-forest-950">“CFCC Hayward”</strong>，可於主日投入教會奉獻箱（位於大堂聚會大廳左側入口），或郵寄至：
+            </p>
+            <p class="mt-2 font-mono text-sm font-semibold text-forest-950">{SITE.address.full}</p>
+          </div>
+
+          <div class="py-5">
+            <h3 class="font-serif text-lg font-bold text-forest-950">線上奉獻（PayPal）</h3>
+            <p class="mt-2 text-sm leading-relaxed text-neutral-700">
+              可前往原教會線上奉獻頁面透過 PayPal 進行奉獻（請留意 PayPal 會收取少量交易手續費）。
+            </p>
+            <a
+              href="https://chineseforchristchurch.org/main/offering/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-4 inline-flex items-center gap-2 rounded-lg bg-forest-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-forest-800 transition-colors"
+            >
+              <span>前往 PayPal 線上奉獻</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <div class="py-5">
+            <h3 class="font-serif text-lg font-bold text-forest-950">奉獻查詢</h3>
+            <p class="mt-2 text-sm leading-relaxed text-neutral-700">
+              若您有任何關於奉獻方式、奉獻收據或用途的問題，請聯絡教會辦公室：
+              <a href={`mailto:${SITE.email}`} class="font-semibold text-cinnabar-700">{SITE.email}</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,100 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { url } from '../../lib/url';
+
+const events = (await getCollection('events')).sort((a, b) => b.data.date.localeCompare(a.data.date));
+const featured = events[0];
+const rest = events.slice(1);
+---
+
+<BaseLayout
+  title="教會活動"
+  description="中華歸主海沃教會最新活動與年度行事曆：聖誕晚會、感恩節愛筵、夏季烤肉 BBQ、兒童 VBS、弟兄姊妹退修會與福音茶會。"
+>
+  <PageHeader
+    eyebrow="‖ 教會行事曆與特別聚會 ‖"
+    sealText="活動"
+    watermark="Events"
+    breadcrumbs={[{ label: '教會活動' }]}
+  >
+    教會活動
+    <Fragment slot="subtitle">
+      誠摯邀請您與家人朋友一同參與教會的節期歡慶、社區烤肉、兒童營會與退修會！
+    </Fragment>
+  </PageHeader>
+
+  <section class="mx-auto max-w-[1240px] px-4 py-14 sm:px-6">
+    <!-- Asymmetric Featured Event -->
+    {featured && (
+      <a
+        href={url(`/events/${featured.id}`)}
+        class="group grid overflow-hidden rounded-xl border border-ivory-200 bg-white shadow-sm hover:shadow-md transition-shadow lg:grid-cols-12"
+      >
+        {featured.data.coverImage && (
+          <div class="relative aspect-[16/10] overflow-hidden bg-forest-950 lg:col-span-7 lg:aspect-auto">
+            <img
+              src={url(featured.data.coverImage)}
+              alt={featured.data.coverAlt ?? featured.data.title}
+              class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+            {featured.data.dateRibbon && (
+              <div class="writing-vertical absolute left-5 top-0 rounded-b-md bg-cinnabar-700 px-3 py-4 font-serif text-sm font-bold tracking-[0.2em] text-white shadow-md">
+                {featured.data.dateRibbon}
+              </div>
+            )}
+          </div>
+        )}
+        <div class="flex flex-col justify-center p-8 lg:col-span-5">
+          <span class="inline-block w-fit rounded bg-cinnabar-700/10 px-2.5 py-1 text-xs font-bold text-cinnabar-700">
+            焦點活動
+          </span>
+          <h2 class="mt-3 font-serif text-3xl font-bold text-forest-950 group-hover:text-cinnabar-700 transition-colors">
+            {featured.data.title}
+          </h2>
+          <p class="mt-2 font-mono text-sm font-semibold text-forest-800">
+            {featured.data.timeRange ?? featured.data.date}
+          </p>
+          <p class="mt-3 text-sm leading-relaxed text-neutral-700">{featured.data.summary}</p>
+          <div class="mt-6">
+            <span class="inline-flex items-center gap-2 rounded-lg bg-cinnabar-700 px-5 py-2.5 text-sm font-bold text-white group-hover:bg-cinnabar-800 transition-colors">
+              <span>查看活動詳情</span>
+              <span aria-hidden="true">→</span>
+            </span>
+          </div>
+        </div>
+      </a>
+    )}
+
+    <!-- Rest of Events Grid -->
+    <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {rest.map((ev) => (
+        <a
+          href={url(`/events/${ev.id}`)}
+          class="group flex flex-col overflow-hidden rounded-xl border border-ivory-200 bg-white shadow-2xs hover:shadow-md transition-shadow"
+        >
+          {ev.data.coverImage && (
+            <div class="relative aspect-[16/10] overflow-hidden bg-forest-950">
+              <img
+                src={url(ev.data.coverImage)}
+                alt={ev.data.coverAlt ?? ev.data.title}
+                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              <span class="absolute left-3 top-3 rounded bg-forest-950/85 px-2.5 py-1 font-mono text-xs font-bold text-white">
+                {ev.data.date}
+              </span>
+            </div>
+          )}
+          <div class="flex flex-1 flex-col p-5">
+            <h3 class="font-serif text-xl font-bold text-forest-950 group-hover:text-cinnabar-700 transition-colors">
+              {ev.data.title}
+            </h3>
+            <p class="mt-2 flex-1 text-sm leading-relaxed text-neutral-700 line-clamp-3">{ev.data.summary}</p>
+            <p class="mt-4 text-sm font-bold text-forest-900 group-hover:text-cinnabar-700">活動詳情 →</p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

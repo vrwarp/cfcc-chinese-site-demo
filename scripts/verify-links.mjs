@@ -3,12 +3,12 @@ import path from 'node:path';
 
 let failed = false;
 
-// 1. Verify optional coverImage paths in src/content/updates/*.json exist in public/
-const updatesDir = path.resolve('src/content/updates');
-if (fs.existsSync(updatesDir)) {
-  for (const file of fs.readdirSync(updatesDir)) {
+// 1. Verify optional coverImage paths in src/content/events/*.json exist in public/
+const eventsDir = path.resolve('src/content/events');
+if (fs.existsSync(eventsDir)) {
+  for (const file of fs.readdirSync(eventsDir)) {
     if (!file.endsWith('.json')) continue;
-    const data = JSON.parse(fs.readFileSync(path.join(updatesDir, file), 'utf8'));
+    const data = JSON.parse(fs.readFileSync(path.join(eventsDir, file), 'utf8'));
     if (data.coverImage) {
       const imgPath = path.resolve('public', String(data.coverImage).replace(/^\/+/, ''));
       if (!fs.existsSync(imgPath)) {

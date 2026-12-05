@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { url } from '../../lib/url';
+---
+
+<BaseLayout
+  title="青少年事工"
+  description="中華歸主海沃教會青少年事工：週五晚間 7:30 PM 腳印團契（6–12 年級）、主日中英文青少年主日學、啟發課程與年度青少年退修會。"
+>
+  <PageHeader
+    eyebrow="‖ 6 – 12 年級青少年 ‖"
+    sealText="青少"
+    watermark="Youth"
+    breadcrumbs={[{ label: '小組團契', href: '/ministries/adults' }, { label: '青少年事工' }]}
+  >
+    青少年事工
+    <Fragment slot="subtitle">
+      歡迎 6 至 12 年級青少年參加：一起遊戲、一起讀經、一起談心、一起在基督裡成長！
+    </Fragment>
+  </PageHeader>
+
+  <section class="mx-auto max-w-[1000px] px-4 py-14 sm:px-6">
+    <div class="divide-y divide-ivory-200 border-y border-ivory-200">
+      <div class="py-6">
+        <p class="text-xs font-bold tracking-[0.16em] text-cinnabar-700">每週五 7:30 PM – 9:00 PM · 青少年中心二樓</p>
+        <h2 class="mt-1 font-serif text-2xl font-bold text-forest-950">腳印團契（6–12 年級）</h2>
+        <p class="mt-2 text-base leading-relaxed text-neutral-800">
+          陪伴國高中青少年在同儕友誼中建立扎實的信仰根基。聚會包含破冰遊戲、詩歌敬拜、聖經探討、生活分享與小組代禱，歡迎新同學隨時加入！
+        </p>
+      </div>
+
+      <div class="py-6">
+        <p class="text-xs font-bold tracking-[0.16em] text-cinnabar-700">每週日 9:30 AM – 11:00 AM / 11:15 AM</p>
+        <h2 class="mt-1 font-serif text-2xl font-bold text-forest-950">青少年主日學與啟發課程</h2>
+        <p class="mt-2 text-base leading-relaxed text-neutral-800">
+          英文部每週日 11:15 AM 開設青少年英文主日學；中文部則於秋季（9–12 月）9:30 AM–11:00 AM 開設青少年中文啟發課程，並於冬季（12 月至次年 2 月底）開設中文主日學課程。
+        </p>
+      </div>
+
+      <div class="py-6">
+        <p class="text-xs font-bold tracking-[0.16em] text-cinnabar-700">年度營會</p>
+        <h2 class="mt-1 font-serif text-2xl font-bold text-forest-950">青少年退修會與營會活動</h2>
+        <p class="mt-2 text-base leading-relaxed text-neutral-800">
+          每年舉辦 Bigfoot Youth Retreat 等退修會，讓青少年遠離課業忙碌，在大自然中親近神並深化友誼。詳見 <a href={url('/events')} class="font-semibold text-cinnabar-700">教會活動行事曆</a>。
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,79 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import YouTubeEmbed from '../../components/YouTubeEmbed.astro';
+import { url } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const events = await getCollection('events');
+  return events.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { title, date, timeRange, location, summary, coverImage, coverAlt, youtubeId, body } = entry.data;
+---
+
+<BaseLayout
+  title={title}
+  description={summary}
+  image={coverImage ?? '/images/home/sanctuary.webp'}
+  imageAlt={coverAlt ?? title}
+  ogType="article"
+>
+  <PageHeader
+    eyebrow={`‖ 教會活動 · ${date} ‖`}
+    watermark="Event"
+    breadcrumbs={[
+      { label: '教會活動', href: '/events' },
+      { label: title },
+    ]}
+  >
+    {title}
+    <Fragment slot="subtitle">
+      {timeRange ?? date}
+    </Fragment>
+  </PageHeader>
+
+  <article class="mx-auto max-w-[960px] px-4 py-14 sm:px-6">
+    {coverImage && (
+      <div class="overflow-hidden rounded-xl border border-ivory-200 bg-white shadow-sm">
+        <img src={url(coverImage)} alt={coverAlt ?? title} class="w-full max-h-[520px] object-cover" />
+      </div>
+    )}
+
+    <dl class="mt-8 grid gap-4 border-y border-ivory-200 py-5 sm:grid-cols-2 text-sm">
+      <div>
+        <dt class="text-xs font-bold tracking-[0.16em] text-cinnabar-700">活動時間</dt>
+        <dd class="mt-1 font-semibold text-forest-950">{timeRange ?? date}</dd>
+      </div>
+      {location && (
+        <div>
+          <dt class="text-xs font-bold tracking-[0.16em] text-cinnabar-700">活動地點</dt>
+          <dd class="mt-1 font-semibold text-forest-950">{location}</dd>
+        </div>
+      )}
+    </dl>
+
+    <div class="mt-8 space-y-4 text-base leading-[1.9] text-neutral-800">
+      {body.map((para) => (
+        <p>{para}</p>
+      ))}
+    </div>
+
+    {youtubeId && (
+      <div class="mt-10">
+        <YouTubeEmbed youtubeId={youtubeId} title={title} />
+      </div>
+    )}
+
+    <div class="mt-12 border-t border-ivory-200 pt-6">
+      <a href={url('/events')} class="inline-flex items-center gap-2 rounded-lg bg-forest-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-forest-800 transition-colors">
+        <span>← 返回全部教會活動</span>
+      </a>
+    </div>
+  </article>
+</BaseLayout>

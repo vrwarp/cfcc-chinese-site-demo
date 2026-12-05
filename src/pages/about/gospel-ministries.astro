@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { url } from '../../lib/url';
+---
+
+<BaseLayout
+  title="福音事工"
+  description="中華歸主海沃教會福音事工與社區關懷：以行動與愛心把福音真理帶進東灣社區與跨文化宣教工場。"
+>
+  <PageHeader
+    eyebrow="‖ 社區關懷與普世宣教 ‖"
+    sealText="福音"
+    watermark="Outreach"
+    breadcrumbs={[{ label: '關於我們', href: '/about/our-story' }, { label: '福音事工' }]}
+  >
+    福音事工與社區關懷
+    <Fragment slot="subtitle">
+      以行動與愛心，把福音的真理與基督的溫柔帶進人群中；連結社區、差派門徒。
+    </Fragment>
+  </PageHeader>
+
+  <section class="mx-auto max-w-[1060px] px-4 py-14 sm:px-6">
+    <div class="grid gap-10 lg:grid-cols-12">
+      <div class="space-y-5 lg:col-span-7">
+        <h2 class="font-serif text-3xl font-bold text-forest-950">在東灣社區活出基督的愛</h2>
+        <p class="text-base leading-[1.9] text-neutral-800">
+          在這個變動的世代中，海沃教會（CFCC Hayward）盼望成為一個活出基督愛、連結社區、差派門徒的屬靈家園。我們深信，教會不僅是一個聚會的地方，更是一個讓生命被翻轉、被醫治、被差派的群體。
+        </p>
+        <p class="text-base leading-[1.9] text-neutral-800">
+          從節期福音茶會、感恩節與聖誕晚會、暑期兒童聖經學校（VBS）、夏季社區烤肉（BBQ），到跨文化短宣與長期支持海外宣教士，每一個服事領域都承載著神對鄰舍與萬民的愛。無論您是初次接觸信仰，或已在主裡多年，我們誠摯邀請您一同參與、服事並成長。
+        </p>
+        <div class="pt-2 flex flex-wrap gap-3">
+          <a href={url('/events')} class="rounded-lg bg-forest-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-forest-800 transition-colors">
+            查看近期福音活動 →
+          </a>
+          <a href={url('/contact')} class="rounded-lg border border-ivory-200 bg-white px-5 py-2.5 text-sm font-semibold text-forest-950 hover:bg-ivory-100 transition-colors">
+            加入社區服事同工
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <img
+          src={url('/images/home/bbq.webp')}
+          alt="中華歸主海沃教會社區福音烤肉活動"
+          class="w-full rounded-xl border border-ivory-200 object-cover shadow-sm"
+        />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

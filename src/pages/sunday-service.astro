@@ -1,0 +1,150 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { SITE } from '../data/site';
+import { url } from '../lib/url';
+
+const recentYears = (await getCollection('sermons'))
+  .sort((a, b) => b.data.year - a.data.year)
+  .slice(0, 6);
+---
+
+<BaseLayout
+  title="主日崇拜"
+  description="中華歸主海沃教會中文主日崇拜每週日 11:15 AM–12:30 PM 舉行，另有 9:00 AM 主日晨禱、10:00 AM 成長課程、嬰幼看顧、兒童教會與 YouTube 線上直播。"
+>
+  <PageHeader
+    eyebrow="‖ 敬拜與講道 ‖"
+    sealText="主日"
+    watermark="Worship"
+    backgroundImage="/images/home/sanctuary.webp"
+    breadcrumbs={[{ label: '主日崇拜' }]}
+  >
+    主日崇拜
+    <Fragment slot="subtitle">
+      每週日 11:15 AM – 12:30 PM 敬拜中心禮拜堂現場敬拜，同步提供 YouTube 線上直播與嬰幼／兒童課程。
+    </Fragment>
+  </PageHeader>
+
+  <section class="mx-auto max-w-[1240px] px-4 py-14 sm:px-6">
+    <!-- Weekly Schedule -->
+    <div class="grid gap-12 lg:grid-cols-12">
+      <div class="lg:col-span-7">
+        <p class="text-xs font-semibold tracking-[0.2em] text-cinnabar-700" data-no-convert>SUNDAY SCHEDULE</p>
+        <h2 class="mt-1 font-serif text-3xl font-bold text-forest-950">主日常規活動概覽</h2>
+
+        <div class="mt-6 divide-y divide-ivory-200 border-y border-ivory-200">
+          <div class="grid gap-2 py-5 sm:grid-cols-12">
+            <div class="font-mono text-sm font-bold text-cinnabar-700 sm:col-span-4">9:00 AM – 10:00 AM</div>
+            <div class="sm:col-span-8">
+              <h3 class="font-serif text-lg font-bold text-forest-950">主日晨禱</h3>
+              <p class="mt-1 text-sm text-neutral-700">會前同心禱告（自由參加）· 敬拜中心 201 室</p>
+            </div>
+          </div>
+
+          <div class="grid gap-2 py-5 sm:grid-cols-12">
+            <div class="font-mono text-sm font-bold text-forest-800 sm:col-span-4">9:30 AM – 10:45 AM</div>
+            <div class="sm:col-span-8">
+              <h3 class="font-serif text-lg font-bold text-forest-950">英文主日崇拜</h3>
+              <p class="mt-1 text-sm text-neutral-700">敬拜中心禮拜堂 · 歡迎說英語的青年與弟兄姊妹</p>
+            </div>
+          </div>
+
+          <div class="grid gap-2 py-5 sm:grid-cols-12">
+            <div class="font-mono text-sm font-bold text-forest-800 sm:col-span-4">9:30 AM – 12:30 PM</div>
+            <div class="sm:col-span-8">
+              <h3 class="font-serif text-lg font-bold text-forest-950">嬰幼看顧與兒童教會</h3>
+              <p class="mt-1 text-sm text-neutral-700">
+                嬰幼看顧（育嬰室）· 兒童教會（兒童中心 207 室）· 青少年啟發課程（9–12 月，9:30 AM–11:00 AM，青少年中心二樓）
+              </p>
+            </div>
+          </div>
+
+          <div class="grid gap-2 py-5 sm:grid-cols-12">
+            <div class="font-mono text-sm font-bold text-forest-800 sm:col-span-4">10:00 AM – 11:00 AM</div>
+            <div class="sm:col-span-8">
+              <h3 class="font-serif text-lg font-bold text-forest-950">成長課程（成人主日學）</h3>
+              <p class="mt-1 text-sm text-neutral-700">
+                聖經類課程（敬拜中心 107 室）· 神學與實踐類課程（敬拜中心 202 室）
+              </p>
+            </div>
+          </div>
+
+          <div class="grid gap-2 bg-ivory-100/80 px-3 py-5 sm:grid-cols-12 rounded-lg my-2">
+            <div class="font-mono text-sm font-bold text-cinnabar-700 sm:col-span-4">11:15 AM – 12:30 PM</div>
+            <div class="sm:col-span-8">
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="font-serif text-xl font-bold text-forest-950">中文主日崇拜</h3>
+                <span class="rounded bg-cinnabar-700/10 px-2 py-0.5 text-xs font-bold text-cinnabar-700">首次到訪推薦</span>
+              </div>
+              <p class="mt-1 text-sm leading-relaxed text-neutral-800">
+                敬拜中心禮拜堂 · 詩歌敬拜與聖經信息分享，約 75 分鐘，無需任何準備，誠摯歡迎新朋友！
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Three Types of Special Sundays + Livestream -->
+      <div class="space-y-8 lg:col-span-5">
+        <div class="border-l-2 border-forest-900 pl-6">
+          <h2 class="font-serif text-2xl font-bold text-forest-950">三種特別主日崇拜</h2>
+          <ul class="mt-4 space-y-4 text-sm leading-relaxed text-neutral-800">
+            <li>
+              <strong class="text-forest-950">聖餐主日：</strong>
+              每月第一週日為聖餐主日。歡迎主內肢體預備自己的心，一起同心領受主的餅、主的杯。
+            </li>
+            <li>
+              <strong class="text-forest-950">施洗主日：</strong>
+              每年的復活節和感恩節的主日崇拜中，牧者會為已經清楚福音真理、決志受洗歸主及加入教會者施浸水禮；若因身體原因不適受浸時，則施予點水禮。
+            </li>
+            <li>
+              <strong class="text-forest-950">宣教主日：</strong>
+              每季度有一次宣教主日崇拜，以宣教為主題強調和推動主耶穌基督所吩咐的大使命，鼓勵全體會眾參與其中。
+            </li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl border border-ivory-200 bg-forest-950 p-6 text-white shadow-md">
+          <p class="text-xs font-semibold tracking-[0.2em] text-gold-400">‖ 線上直播與回看 ‖</p>
+          <h3 class="mt-2 font-serif text-2xl font-bold">YouTube 主日直播頻道</h3>
+          <p class="mt-2 text-sm leading-relaxed text-ivory-100/90">
+            我們提供主日崇拜的 YouTube 線上直播，方便年長肢體或出遠門的弟兄姊妹同步敬拜，聚會後亦可隨時回看完整信息。
+          </p>
+          <div class="mt-5 flex flex-wrap gap-3">
+            <a
+              href={SITE.social.youtubeLive}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-lg bg-ivory-50 px-5 py-2.5 text-sm font-bold text-forest-950 hover:bg-white transition-colors"
+            >
+              <span>前往 YouTube 直播／回看</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a
+              href={url('/sermons')}
+              class="inline-flex items-center gap-2 rounded-lg border border-ivory-200/60 px-4 py-2.5 text-sm font-semibold text-white hover:bg-white/10 transition-colors"
+            >
+              <span>講道錄音典藏 →</span>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="font-serif text-lg font-bold text-forest-950">近年證道錄音</h3>
+          <div class="mt-3 flex flex-wrap gap-2">
+            {recentYears.map((yr) => (
+              <a
+                href={url(`/sermons/${yr.data.year}`)}
+                class="rounded-lg border border-ivory-200 bg-white px-3.5 py-2 text-sm font-semibold text-forest-950 hover:border-forest-900 hover:bg-ivory-100 transition-colors"
+              >
+                {yr.data.year} 年
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

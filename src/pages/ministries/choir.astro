@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { url } from '../../lib/url';
+---
+
+<BaseLayout
+  title="海沃詩班"
+  description="中華歸主海沃教會海沃詩班：自教會草創時期傳承數十載，透過聖樂頌讚上帝、在主日崇拜與節期音樂會獻詩服事。"
+>
+  <PageHeader
+    eyebrow="‖ 聖樂敬拜事奉 ‖"
+    sealText="詩班"
+    watermark="Choir"
+    backgroundImage="/images/home/choir.webp"
+    breadcrumbs={[{ label: '小組團契', href: '/ministries/adults' }, { label: '海沃詩班' }]}
+  >
+    海沃詩班
+    <Fragment slot="subtitle">
+      要向耶和華歌唱，稱頌祂的名，天天傳揚祂的救恩。（詩篇 96:2）
+    </Fragment>
+  </PageHeader>
+
+  <section class="mx-auto max-w-[1060px] px-4 py-14 sm:px-6">
+    <div class="grid gap-10 lg:grid-cols-12">
+      <div class="space-y-5 lg:col-span-7">
+        <blockquote class="border-l-3 border-gold-500 pl-5 font-serif text-lg leading-relaxed text-forest-900">
+          「來啊，我們要向耶和華歌唱，向拯救我們的磐石歡呼！我們要以感謝來到祂面前，用詩歌向祂歡呼！」—— 詩篇 95:1–2
+        </blockquote>
+        <h2 class="font-serif text-2xl font-bold text-forest-950">海沃詩班簡介</h2>
+        <p class="text-base leading-[1.9] text-neutral-800">
+          海沃教會詩班自教會草創時期便已成立，至今已傳承數十載，成為教會敬拜與音樂事工的重要支柱。聖詩是讚美神的詩歌，詩班的使命不僅是傳唱聖詩頌讚上帝，更透過和諧動人的歌聲向會眾傳揚福音的信息，帶領大家進入更深的靈修與敬拜。
+        </p>
+        <p class="text-base leading-[1.9] text-neutral-800">
+          除了每週定期練唱與主日崇拜獻詩，海沃詩班也於復活節、感恩節、聖誕晚會等重要節期預備特別獻詩與聖樂崇拜。歡迎凡喜愛歌唱、願意委身練唱事奉的弟兄姊妹加入我們的行列！
+        </p>
+        <p class="pt-1">
+          <a href={url('/contact')} class="inline-flex items-center gap-2 rounded-lg bg-forest-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-forest-800 transition-colors">
+            <span>詢問加入海沃詩班</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </p>
+      </div>
+
+      <div class="lg:col-span-5">
+        <img
+          src={url('/images/home/choir.webp')}
+          alt="中華歸主海沃教會海沃詩班主日獻詩"
+          class="w-full rounded-xl border border-ivory-200 object-cover shadow-sm"
+        />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

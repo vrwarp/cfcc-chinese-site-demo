@@ -2,12 +2,11 @@
 import { absoluteUrl, url } from '../lib/url';
 
 export interface Props {
-  /** Optional: the heading can instead be passed as default slot content. */
   title?: string;
-  /** Optional: can instead be passed via `<Fragment slot="subtitle">`. */
   subtitle?: string;
-  /** Optional: can instead be passed via `<Fragment slot="eyebrow">`. */
   eyebrow?: string;
+  sealText?: string;
+  watermark?: string;
   backgroundImage?: string;
   breadcrumbs?: { label: string; href?: string }[];
 }
@@ -16,6 +15,8 @@ const {
   title,
   subtitle,
   eyebrow,
+  sealText,
+  watermark,
   backgroundImage,
   breadcrumbs = [],
 } = Astro.props;
@@ -23,7 +24,7 @@ const {
 const hasEyebrow = Boolean(eyebrow) || Astro.slots.has('eyebrow');
 const hasSubtitle = Boolean(subtitle) || Astro.slots.has('subtitle');
 
-const siteOrigin = Astro.site ?? 'https://your-username.github.io';
+const siteOrigin = Astro.site ?? 'https://vrwarp.github.io';
 const breadcrumbSchema =
   breadcrumbs.length > 0
     ? {
@@ -33,7 +34,7 @@ const breadcrumbSchema =
           {
             '@type': 'ListItem',
             position: 1,
-            name: 'Home',
+            name: '首頁',
             item: absoluteUrl('/', siteOrigin),
           },
           ...breadcrumbs.map((crumb, index) => ({
@@ -49,7 +50,7 @@ const breadcrumbSchema =
     : null;
 ---
 
-<section class="relative overflow-clip bg-neutral-950 text-white">
+<section class="relative overflow-clip bg-forest-900 text-white">
   {backgroundImage && (
     <img
       src={url(backgroundImage)}
@@ -57,18 +58,29 @@ const breadcrumbSchema =
       aria-hidden="true"
       fetchpriority="high"
       decoding="sync"
-      class="parallax-media absolute inset-0 h-full w-full object-cover opacity-30"
+      class="parallax-media absolute inset-0 h-full w-full object-cover opacity-25"
     />
   )}
   <div
-    class="absolute inset-0 bg-gradient-to-b from-neutral-950/70 via-neutral-950/80 to-neutral-950"
+    class="absolute inset-0 bg-gradient-to-b from-forest-900/80 via-forest-900/90 to-forest-950"
     aria-hidden="true"
   />
 
-  <div class="relative mx-auto max-w-6xl border-b border-white/10 px-4 pt-10 pb-14 sm:px-6 sm:py-20 lg:px-8">
+  {watermark && (
+    <div
+      class="pointer-events-none absolute -bottom-6 right-8 select-none font-serif text-[120px] font-semibold leading-none tracking-tight text-white/[0.045] sm:text-[150px]"
+      style="font-family: var(--font-display-en);"
+      aria-hidden="true"
+      data-no-convert
+    >
+      {watermark}
+    </div>
+  )}
+
+  <div class="relative mx-auto max-w-[1240px] border-b border-gold-400/15 px-6 pt-10 pb-14 sm:py-16">
     {breadcrumbs.length > 0 && (
-      <nav aria-label="Breadcrumb" class="mb-4 flex flex-wrap items-center gap-2 font-mono text-xs uppercase tracking-wider text-neutral-400">
-        <a href={url('/')} class="hover:text-white transition-colors">Home</a>
+      <nav aria-label="麵包屑導覽" class="mb-5 flex flex-wrap items-center gap-2 text-xs tracking-wider text-ivory-200/75">
+        <a href={url('/')} class="hover:text-white transition-colors">首頁</a>
         {breadcrumbs.map((crumb) => (
           <>
             <span aria-hidden="true">/</span>
@@ -77,28 +89,40 @@ const breadcrumbSchema =
                 {crumb.label}
               </a>
             ) : (
-              <span class="text-neutral-200">{crumb.label}</span>
+              <span class="text-gold-400 font-medium">{crumb.label}</span>
             )}
           </>
         ))}
       </nav>
     )}
 
-    {hasEyebrow && (
-      <p class="mb-2 font-mono text-xs font-medium uppercase tracking-[0.2em] text-neutral-400">
-        <slot name="eyebrow">{eyebrow}</slot>
-      </p>
-    )}
+    <div class="flex flex-wrap items-center gap-5">
+      {sealText && (
+        <div
+          class="seal-stamp flex h-14 w-14 shrink-0 items-center justify-center rounded-sm bg-cinnabar-700 font-serif text-base font-bold tracking-wider text-white shadow"
+          aria-hidden="true"
+        >
+          {sealText}
+        </div>
+      )}
+      <div>
+        {hasEyebrow && (
+          <p class="mb-2 text-xs font-semibold tracking-[0.22em] text-gold-400">
+            <slot name="eyebrow">{eyebrow}</slot>
+          </p>
+        )}
 
-    <h1 class="font-display text-3xl font-bold tracking-tight text-white sm:text-5xl">
-      <slot>{title}</slot>
-    </h1>
+        <h1 class="font-serif text-3xl font-bold tracking-[0.08em] text-white sm:text-5xl">
+          <slot>{title}</slot>
+        </h1>
 
-    {hasSubtitle && (
-      <p class="mt-4 max-w-2xl text-base leading-relaxed text-neutral-300 sm:text-lg">
-        <slot name="subtitle">{subtitle}</slot>
-      </p>
-    )}
+        {hasSubtitle && (
+          <p class="mt-3 max-w-2xl text-base leading-relaxed text-ivory-100/90 sm:text-lg">
+            <slot name="subtitle">{subtitle}</slot>
+          </p>
+        )}
+      </div>
+    </div>
   </div>
   {breadcrumbSchema && (
     <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />

@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { url } from '../../lib/url';
+---
+
+<BaseLayout
+  title="兒童事工"
+  description="中華歸主海沃教會兒童事工：週日 9:30 AM–12:30 PM 嬰幼看顧與兒童教會、週五晚間「閃亮之星 Shining Stars」（PreK–5年級）與暑期 VBS。"
+>
+  <PageHeader
+    eyebrow="‖ 讓小孩子到我這裡來 ‖"
+    sealText="兒童"
+    watermark="Kids"
+    backgroundImage="/images/home/vbs.webp"
+    breadcrumbs={[{ label: '小組團契', href: '/ministries/adults' }, { label: '兒童事工' }]}
+  >
+    兒童事工
+    <Fragment slot="subtitle">
+      陪伴孩子在安全、充滿愛與喜樂的環境中認識上帝與聖經真理，像閃亮之星為主發光。
+    </Fragment>
+  </PageHeader>
+
+  <section class="mx-auto max-w-[1100px] px-4 py-14 sm:px-6">
+    <div class="grid gap-10 lg:grid-cols-12">
+      <div class="space-y-6 lg:col-span-7">
+        <div class="divide-y divide-ivory-200 border-y border-ivory-200">
+          <div class="py-5">
+            <p class="text-xs font-bold tracking-[0.16em] text-cinnabar-700">每週日 9:30 AM – 12:30 PM</p>
+            <h2 class="mt-1 font-serif text-2xl font-bold text-forest-950">主日嬰幼看顧與兒童教會</h2>
+            <p class="mt-2 text-base leading-relaxed text-neutral-800">
+              當父母參加主日成長課程與中文主日崇拜時，我們於育嬰室提供安全溫馨的嬰幼看顧，並於兒童中心 207 室舉辦分齡兒童主日學與敬拜。首次來訪的 5–11 歲孩童請至副堂辦理報到註冊，方便老師隨時與家長保持聯繫。
+            </p>
+          </div>
+
+          <div class="py-5">
+            <p class="text-xs font-bold tracking-[0.16em] text-cinnabar-700">每週五 7:30 PM – 9:00 PM</p>
+            <h2 class="mt-1 font-serif text-2xl font-bold text-forest-950">閃亮之星 Shining Stars（PreK – 5 年級）</h2>
+            <p class="mt-2 text-base leading-relaxed text-neutral-800">
+              依據腓立比書 2:14–16 的教導，透過生動的聖經故事、詩歌、手工與團體遊戲，幫助學前班至小學五年級的孩子在教會大家庭中認識並喜愛神的話語，將真理應用在日常生活中。
+            </p>
+          </div>
+
+          <div class="py-5">
+            <p class="text-xs font-bold tracking-[0.16em] text-cinnabar-700">年度特別營會</p>
+            <h2 class="mt-1 font-serif text-2xl font-bold text-forest-950">暑期兒童聖經學校（VBS）與秋收同樂</h2>
+            <p class="mt-2 text-base leading-relaxed text-neutral-800">
+              每年暑期舉辦深受東灣家庭喜愛的兒童聖經學校（VBS）及秋季 Trunk or Treat 親子同樂活動，歡迎社區家庭與鄰居小朋友一同報名參加！
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-5 lg:col-span-5">
+        <img
+          src={url('/images/home/vbs.webp')}
+          alt="中華歸主海沃教會兒童主日學與 VBS"
+          class="w-full rounded-xl border border-ivory-200 object-cover shadow-sm"
+        />
+        <img
+          src={url('/images/home/babies.webp')}
+          alt="教會溫馨幼兒照護"
+          class="w-full rounded-xl border border-ivory-200 object-cover shadow-sm"
+        />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

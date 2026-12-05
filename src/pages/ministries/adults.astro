@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { url } from '../../lib/url';
+---
+
+<BaseLayout
+  title="家庭與成人團契"
+  description="中華歸主海沃教會家庭與成人團契：涵蓋青壯年家庭小組、婦女更新團契、迦勒長青團契、以斯拉查經團契與東灣各區家庭小組。"
+>
+  <PageHeader
+    eyebrow="‖ 小組團契生活 ‖"
+    sealText="團契"
+    watermark="Community"
+    backgroundImage="/images/home/fellowship.webp"
+    breadcrumbs={[{ label: '小組團契' }, { label: '家庭與成人團契' }]}
+  >
+    家庭與成人團契
+    <Fragment slot="subtitle">
+      按年齡、家庭階段與東灣各城市分組聚會，一起查考聖經、彼此代禱、在生活中真實相愛。
+    </Fragment>
+  </PageHeader>
+
+  <section class="mx-auto max-w-[1100px] px-4 py-14 sm:px-6">
+    <div class="grid gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-5">
+        <img
+          src={url('/images/home/fellowship.webp')}
+          alt="成人與家庭小組查經團契"
+          class="w-full rounded-xl border border-ivory-200 object-cover shadow-sm"
+        />
+        <div class="mt-6 border-l-2 border-cinnabar-700 pl-5">
+          <h2 class="font-serif text-xl font-bold text-forest-950">找不到合適的小組嗎？</h2>
+          <p class="mt-2 text-sm leading-relaxed text-neutral-700">
+            歡迎於主日崇拜後至迎新櫃檯詢問，或直接 <a href={url('/contact')} class="font-semibold text-cinnabar-700">聯絡教會辦公室</a>，同工會依您的居住區域與家庭階段為您引薦最溫馨合適的小組。
+          </p>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7">
+        <h2 class="font-serif text-2xl font-bold text-forest-950">各團契與分區小組時間表</h2>
+        <div class="mt-5 divide-y divide-ivory-200 border-y border-ivory-200">
+          <div class="py-4">
+            <h3 class="font-serif text-lg font-bold text-forest-950">茁壯團契（青壯年與青少年家庭）</h3>
+            <p class="mt-1 text-sm text-cinnabar-700 font-semibold">每月第三週六 5:30 PM – 8:30 PM · 教會副堂</p>
+            <p class="mt-1 text-sm text-neutral-700">聚集育有學齡與青少年兒女的家庭，分享親子教養、彼此扶持與查經禱告。</p>
+          </div>
+
+          <div class="py-4">
+            <h3 class="font-serif text-lg font-bold text-forest-950">迦勒團契（65 歲以上長青長輩）</h3>
+            <p class="mt-1 text-sm text-cinnabar-700 font-semibold">每月第二週日 12:45 PM – 1:45 PM（107 室）｜前兩週四 10:00 AM Zoom 查經</p>
+            <p class="mt-1 text-sm text-neutral-700">專為年長弟兄姊妹預備的溫馨聚會，彼此關懷、唱詩與靈命更新。</p>
+          </div>
+
+          <div class="py-4">
+            <h3 class="font-serif text-lg font-bold text-forest-950">姊妹更新團契</h3>
+            <p class="mt-1 text-sm text-cinnabar-700 font-semibold">每週二 10:00 AM – 12:00 PM · Zoom 線上聚會</p>
+            <p class="mt-1 text-sm text-neutral-700">姊妹們在週中一同查經分享、為家庭與教會守望代禱。</p>
+          </div>
+
+          <div class="py-4">
+            <h3 class="font-serif text-lg font-bold text-forest-950">以斯拉查經團契</h3>
+            <p class="mt-1 text-sm text-cinnabar-700 font-semibold">每週五 7:30 PM – 9:00 PM · 新大堂 202 室 + Zoom</p>
+            <p class="mt-1 text-sm text-neutral-700">深入研讀聖經書卷，在神的話語上共同紮根裝備。</p>
+          </div>
+
+          <div class="py-4">
+            <h3 class="font-serif text-lg font-bold text-forest-950">餐館福音團契</h3>
+            <p class="mt-1 text-sm text-cinnabar-700 font-semibold">每週三 10:00 PM · 新大堂 107 室</p>
+            <p class="mt-1 text-sm text-neutral-700">專為餐飲業及晚班工作的朋友預備的晚間聚會與福音關懷。</p>
+          </div>
+
+          <div class="py-4">
+            <h3 class="font-serif text-lg font-bold text-forest-950">東灣各區家庭小組</h3>
+            <ul class="mt-2 space-y-1.5 text-sm text-neutral-700">
+              <li><strong>喜樂小組（Hayward）：</strong> 每月第三週六 4:30 PM – 8:00 PM · 副堂</li>
+              <li><strong>更新小組（Oakland）：</strong> 每月第一、第三週六 7:30 PM · Zoom</li>
+              <li><strong>恩慈小組（Castro Valley）：</strong> 每月第一週六 4:00 PM – 7:00 PM · 各家輪流</li>
+              <li><strong>信實小組（Pleasanton）：</strong> 每月第四週六 10:30 AM · 新大堂 107 室</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

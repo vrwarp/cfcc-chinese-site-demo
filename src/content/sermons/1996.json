@@ -1,0 +1,36 @@
+{
+  "year": 1996,
+  "title": "證道錄音 — 1996",
+  "youtubeChannelUrl": "https://www.youtube.com/@CFCCHayard/streams",
+  "items": [
+    {
+      "date": "1996-11-17",
+      "title": "主啊！我在这里",
+      "service": "主日崇拜",
+      "speaker": "焦源濂牧師",
+      "audioUrl": "https://s3-us-west-1.amazonaws.com/chinese-church/restructure_sermon/1996/1996-11-17-chiu.mp3"
+    },
+    {
+      "date": "1996-10-06",
+      "title": "智慧的開端",
+      "service": "主日崇拜",
+      "speaker": "焦源濂牧師",
+      "audioUrl": "https://s3-us-west-1.amazonaws.com/chinese-church/restructure_sermon/1996/1996-10-06-chiu.mp3"
+    },
+    {
+      "date": "1996-04-21",
+      "title": "主啊我在这里",
+      "service": "主日崇拜",
+      "speaker": "焦源濂牧師",
+      "audioUrl": "https://s3-us-west-1.amazonaws.com/chinese-church/restructure_sermon/1996/1996-04-21-chiu.mp3"
+    },
+    {
+      "date": "1996-03-03",
+      "title": "個令人聖徒最難堪的問題",
+      "service": "主日崇拜",
+      "speaker": "焦源濂牧師",
+      "audioUrl": "https://s3-us-west-1.amazonaws.com/chinese-church/restructure_sermon/1996/1996-03-03-chiu.mp3"
+    }
+  ],
+  "theme": "神的家庭"
+}

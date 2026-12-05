@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+---
+
+<BaseLayout
+  title="信仰宣言"
+  description="中華歸主海沃教會信仰宣言：信靠三位一體真活神、聖經權威、耶穌基督救贖恩典、因信稱義、普世教會、洗禮與聖餐，以及神創造人的尊貴形象。"
+>
+  <PageHeader
+    eyebrow="‖ 我們的信仰基石 ‖"
+    sealText="信仰"
+    watermark="Faith"
+    breadcrumbs={[{ label: '關於我們', href: '/about/our-story' }, { label: '信仰宣言' }]}
+  >
+    信仰宣言
+    <Fragment slot="subtitle">
+      聖經是神所默示的，是我們信仰與生活的最高準則；我們在基督裡敬拜真神、造就信徒、廣傳福音。
+    </Fragment>
+  </PageHeader>
+
+  <section class="mx-auto max-w-[960px] px-4 py-14 sm:px-6">
+    <ol class="divide-y divide-ivory-200 border-y border-ivory-200">
+      <li class="grid gap-3 py-6 sm:grid-cols-12">
+        <span class="font-serif text-2xl font-bold text-cinnabar-700 sm:col-span-1">01</span>
+        <p class="text-base leading-relaxed text-neutral-800 sm:col-span-11">
+          我們信萬物的創造主（創 1:1；約 1:1–3），即聖父、聖子、聖靈三位一體的真活神（太 3:16–17；28:19；林後 13:14）。
+        </p>
+      </li>
+      <li class="grid gap-3 py-6 sm:grid-cols-12">
+        <span class="font-serif text-2xl font-bold text-cinnabar-700 sm:col-span-1">02</span>
+        <p class="text-base leading-relaxed text-neutral-800 sm:col-span-11">
+          我們信聖經都是神所默示的，是我們信仰與生活的最高準則（提後 3:15–17）。
+        </p>
+      </li>
+      <li class="grid gap-3 py-6 sm:grid-cols-12">
+        <span class="font-serif text-2xl font-bold text-cinnabar-700 sm:col-span-1">03</span>
+        <p class="text-base leading-relaxed text-neutral-800 sm:col-span-11">
+          我們信主耶穌基督是神的獨生子（約 1:13；西 1:15–20），藉著童貞女馬利亞降世為人（路 1:34–37），為世人的罪而死（羅 3:25；約壹 2:2），死後三日身體復活（太 28:1–10），升天至父神旁邊（徒 1:9–11），將來還要得國降臨（太 24:30–31）。
+        </p>
+      </li>
+      <li class="grid gap-3 py-6 sm:grid-cols-12">
+        <span class="font-serif text-2xl font-bold text-cinnabar-700 sm:col-span-1">04</span>
+        <p class="text-base leading-relaxed text-neutral-800 sm:col-span-11">
+          我們信「因信稱義」的真理（羅 1:17；5:1），我們得救完全是因信靠主耶穌基督的救贖恩典（弗 2:8–9）。
+        </p>
+      </li>
+      <li class="grid gap-3 py-6 sm:grid-cols-12">
+        <span class="font-serif text-2xl font-bold text-cinnabar-700 sm:col-span-1">05</span>
+        <p class="text-base leading-relaxed text-neutral-800 sm:col-span-11">
+          我們相信獨一的普世教會，她是基督的身體，也是所有信徒的所屬（林前 12:12–14），她的使命是為她的元首耶穌基督作見證，傳福音至萬邦（太 28:18–20）。
+        </p>
+      </li>
+      <li class="grid gap-3 py-6 sm:grid-cols-12">
+        <span class="font-serif text-2xl font-bold text-cinnabar-700 sm:col-span-1">06</span>
+        <p class="text-base leading-relaxed text-neutral-800 sm:col-span-11">
+          我們相信洗禮和聖餐乃教會所當重視的兩個聖禮，也是依據聖經向這世代所作的見證（太 28:19–20；林前 11:23–29）。
+        </p>
+      </li>
+      <li class="grid gap-3 py-6 sm:grid-cols-12">
+        <span class="font-serif text-2xl font-bold text-cinnabar-700 sm:col-span-1">07</span>
+        <p class="text-base leading-relaxed text-neutral-800 sm:col-span-11">
+          我們相信人是按著神尊貴的形象被造的，其中也界定了人類的身份、性別和婚姻制度（西 3:10；創 1:26–27；2:18–25），但人因墮落而受苦，其本性和選擇也受到罪的玷污（羅 3:23；5:12；賽 53:6）。
+        </p>
+      </li>
+    </ol>
+
+    <div class="mt-12 grid gap-8 md:grid-cols-2">
+      <div class="border-l-2 border-forest-900 pl-5">
+        <h2 class="font-serif text-xl font-bold text-forest-950">聖經譯本</h2>
+        <p class="mt-2 text-sm leading-relaxed text-neutral-700">
+          我們使用和合本聖經，亦參考新譯本聖經與 English Standard Version（ESV）。
+        </p>
+      </div>
+      <div class="border-l-2 border-gold-500 pl-5">
+        <h2 class="font-serif text-xl font-bold text-forest-950">教會存在的三大目的</h2>
+        <p class="mt-2 text-sm leading-relaxed text-neutral-700">
+          依據使徒行傳 2:42–47，教會存在於世有三個核心目的：<strong>對上帝有敬拜、對信徒有造就、對世人傳福音</strong>。
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { SITE } from '../../data/site';
+---
+
+<BaseLayout
+  title="社群資訊平台"
+  description="中華歸主海沃教會官方社群資訊平台：YouTube 主日直播頻道、講道影音、Facebook 專頁與 Instagram，一站掌握教會最新消息。"
+>
+  <PageHeader
+    eyebrow="‖ 與教會保持連結 ‖"
+    watermark="Connect"
+    breadcrumbs={[{ label: '關於我們', href: '/about/our-story' }, { label: '社群資訊平台' }]}
+  >
+    社群資訊平台
+    <Fragment slot="subtitle">
+      教會資訊、主日直播與講道靈糧一站掌握，隨時隨地與教會大家庭保持連結。
+    </Fragment>
+  </PageHeader>
+
+  <section class="mx-auto max-w-[1060px] px-4 py-14 sm:px-6">
+    <div class="grid gap-6 sm:grid-cols-2">
+      <a
+        href={SITE.social.youtubeLive}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="rounded-xl border border-ivory-200 bg-white p-6 shadow-xs hover:shadow-md transition-shadow"
+      >
+        <p class="text-xs font-bold tracking-[0.18em] text-cinnabar-700" data-no-convert>YOUTUBE LIVE</p>
+        <h2 class="mt-2 font-serif text-2xl font-bold text-forest-950">YouTube 主日直播頻道</h2>
+        <p class="mt-2 text-sm leading-relaxed text-neutral-700">每週主日崇拜現場直播與近期主日講道錄影回看（@CFCCHayard）。</p>
+        <p class="mt-4 text-sm font-bold text-cinnabar-700">前往頻道 ↗</p>
+      </a>
+
+      <a
+        href={SITE.social.youtubeArchive}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="rounded-xl border border-ivory-200 bg-white p-6 shadow-xs hover:shadow-md transition-shadow"
+      >
+        <p class="text-xs font-bold tracking-[0.18em] text-cinnabar-700" data-no-convert>YOUTUBE PLAYLISTS</p>
+        <h2 class="mt-2 font-serif text-2xl font-bold text-forest-950">YouTube 講道影音播放清單</h2>
+        <p class="mt-2 text-sm leading-relaxed text-neutral-700">歷年系列信息、特別聚會與詩班獻詩影音紀錄（@HaywardChineseChurch）。</p>
+        <p class="mt-4 text-sm font-bold text-forest-900">瀏覽清單 ↗</p>
+      </a>
+
+      <a
+        href={SITE.social.facebook}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="rounded-xl border border-ivory-200 bg-white p-6 shadow-xs hover:shadow-md transition-shadow"
+      >
+        <p class="text-xs font-bold tracking-[0.18em] text-cinnabar-700" data-no-convert>FACEBOOK</p>
+        <h2 class="mt-2 font-serif text-2xl font-bold text-forest-950">Facebook 官方專頁</h2>
+        <p class="mt-2 text-sm leading-relaxed text-neutral-700">掌握教會最新活動預告、聚會花絮與社區互動消息。</p>
+        <p class="mt-4 text-sm font-bold text-forest-900">前往專頁 ↗</p>
+      </a>
+
+      <a
+        href={SITE.social.instagram}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="rounded-xl border border-ivory-200 bg-white p-6 shadow-xs hover:shadow-md transition-shadow"
+      >
+        <p class="text-xs font-bold tracking-[0.18em] text-cinnabar-700" data-no-convert>INSTAGRAM</p>
+        <h2 class="mt-2 font-serif text-2xl font-bold text-forest-950">Instagram 官方帳號</h2>
+        <p class="mt-2 text-sm leading-relaxed text-neutral-700">以照片與短影音分享教會生活、團契聚會與節期歡慶時刻。</p>
+        <p class="mt-4 text-sm font-bold text-forest-900">前往追蹤 ↗</p>
+      </a>
+    </div>
+  </section>
+</BaseLayout>

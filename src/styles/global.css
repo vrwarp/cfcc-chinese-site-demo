@@ -3,9 +3,23 @@
 @source "../../.halley.json";
 
 @theme {
-  --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
-  --font-display: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-forest-950: #1A2514;
+  --color-forest-900: #24331C;
+  --color-forest-800: #314526;
+  --color-forest-700: #425B34;
+  --color-ivory-50: #FAF8F4;
+  --color-ivory-100: #F2EDE4;
+  --color-ivory-200: #E5DDD0;
+  --color-cinnabar-700: #9B1B1B;
+  --color-cinnabar-800: #7D1515;
+  --color-gold-400: #CCA25E;
+  --color-gold-500: #B88A44;
+  --color-gold-600: #9A7032;
+
+  --font-serif: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
+  --font-display: "Noto Serif TC", "Songti TC", Georgia, serif;
+  --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+  --font-display-en: "Cormorant Garamond", Georgia, serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
@@ -13,23 +27,35 @@
   html {
     overflow-x: clip;
     scroll-behavior: smooth;
-    background-color: #0A0A0A;
-    color: #0A0A0A;
+    background-color: #1A2514;
+    color: #1F241D;
     font-family: var(--font-sans);
+    font-size: 16px;
     -webkit-font-smoothing: antialiased;
   }
 
+  /* Senior-friendly global text scale switcher (小 / 中 / 大) */
+  html[data-text-scale="sm"] {
+    font-size: 15px;
+  }
+  html[data-text-scale="md"] {
+    font-size: 16px;
+  }
+  html[data-text-scale="lg"] {
+    font-size: 19px;
+  }
+
   h1, h2, h3, h4, .font-display {
-    font-family: var(--font-display);
-    letter-spacing: -0.02em;
+    font-family: var(--font-serif);
+    letter-spacing: 0.04em;
   }
 
   :focus-visible {
-    outline: 2px solid #525252;
+    outline: 2px solid #9B1B1B;
     outline-offset: 2px;
   }
 
-  /* Inline text links in page content get a dotted underline; buttons, cards,
+  /* Inline text links in page content get a subtle dotted underline; buttons, cards,
      and pill links are excluded, and any link can opt out with `no-underline`. */
   main a:not([class*="rounded"]):not([class*="border"]):not([class*="bg-"]):not([class*="block"]):not([class*="flex"]):not([class*="no-underline"]) {
     text-decoration-line: underline;
@@ -40,14 +66,51 @@
   }
 }
 
-/* Subtle pure-CSS scroll-driven parallax (GPU transform only, no JS).
-   Ancestors must use overflow-clip (not overflow-hidden). */
+@layer components {
+  .writing-vertical {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+  }
+
+  .seal-stamp {
+    border: 2px solid #9B1B1B;
+    box-shadow: inset 0 0 0 2px #FAF8F4, inset 0 0 0 3px rgba(155, 27, 27, 0.45);
+  }
+
+  .bracket-wrap {
+    position: relative;
+    display: inline-flex;
+    padding: 6px;
+  }
+  .bracket-wrap::before,
+  .bracket-wrap::after {
+    content: "";
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    pointer-events: none;
+  }
+  .bracket-wrap::before {
+    top: 0;
+    left: 0;
+    border-top: 1.5px solid #CCA25E;
+    border-left: 1.5px solid #CCA25E;
+  }
+  .bracket-wrap::after {
+    bottom: 0;
+    right: 0;
+    border-bottom: 1.5px solid #CCA25E;
+    border-right: 1.5px solid #CCA25E;
+  }
+}
+
+/* Subtle pure-CSS scroll-driven parallax (GPU transform only, no JS). */
 @keyframes subtle-parallax {
   from {
-    transform: translate3d(0, -8%, 0) scale(1.16);
+    transform: translate3d(0, -6%, 0) scale(1.12);
   }
   to {
-    transform: translate3d(0, 8%, 0) scale(1.16);
+    transform: translate3d(0, 6%, 0) scale(1.12);
   }
 }
 

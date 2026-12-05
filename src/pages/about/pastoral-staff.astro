@@ -1,0 +1,134 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { url } from '../../lib/url';
+---
+
+<BaseLayout
+  title="教牧同工"
+  description="認識中華歸主海沃教會教牧同工團隊：葉耿齊牧師、李龍山牧師、張麗麗牧師、戴得人牧師與柯惠珍傳道。"
+>
+  <PageHeader
+    eyebrow="‖ 牧養與同工 ‖"
+    sealText="教牧"
+    watermark="Pastors"
+    breadcrumbs={[{ label: '關於我們', href: '/about/our-story' }, { label: '教牧同工' }]}
+  >
+    教牧同工
+    <Fragment slot="subtitle">
+      忠心按正意分解真理的道，以愛與禱告陪伴海沃教會跨世代、跨文化的肢體共同成長。
+    </Fragment>
+  </PageHeader>
+
+  <section class="mx-auto max-w-[1060px] px-4 py-14 sm:px-6">
+    <div class="divide-y divide-ivory-200 border-y border-ivory-200">
+      <!-- 1. 葉耿齊牧師 -->
+      <article class="grid gap-8 py-10 md:grid-cols-12">
+        <div class="md:col-span-3">
+          <img
+            src={url('/images/staff/royyeh2025-300x300.webp')}
+            alt="葉耿齊牧師 Pastor Roy Yeh"
+            class="h-44 w-44 rounded-xl border border-ivory-200 object-cover shadow-xs"
+          />
+          <h2 class="mt-4 font-serif text-2xl font-bold text-forest-950">葉耿齊牧師</h2>
+          <p class="text-sm font-medium text-neutral-600" data-no-convert>Pastor Roy Yeh</p>
+          <p class="mt-1 text-xs font-bold tracking-wider text-cinnabar-700">中文帶領牧師</p>
+          <p class="mt-2 text-xs text-neutral-600">
+            <a href="mailto:Roy.yeh@cfcchayward.org" data-no-convert>Roy.yeh@cfcchayward.org</a>
+          </p>
+        </div>
+        <div class="space-y-3 text-base leading-[1.85] text-neutral-800 md:col-span-9">
+          <p>
+            葉耿齊牧師在台灣南部出生、北部成長，大學畢業於台灣大學國際企業學系。大四時受同學邀請來到教會，被聖經裡耶穌簡單而深邃的話語所吸引，經歷深層的平安與生命意義，因而受洗歸主並蒙召全職事奉。
+          </p>
+          <p>
+            2003 年底與李美瑩師母憑信心移居美國德州，就讀西南浸信會神學院（Southwestern Baptist Theological Seminary）完成道學碩士（M.Div）。2009 年初加入海沃教會服事至今，對研讀與教導神的話語充滿熱情，期盼帶領全教會活出愛神、愛人的生命見證。與師母育有二子 Isaiah 與 Jeremiah。
+          </p>
+          <p class="pt-1">
+            <a href={url('/garden?cat=rev-yeh-devotion')} class="text-sm font-bold text-cinnabar-700">閱讀葉牧師每日靈修默想 →</a>
+          </p>
+        </div>
+      </article>
+
+      <!-- 2. 李龍山牧師 -->
+      <article class="grid gap-8 py-10 md:grid-cols-12">
+        <div class="md:col-span-3">
+          <img
+            src={url('/images/staff/07-pastor-josh-family-300x300.webp')}
+            alt="李龍山牧師 Pastor Joshua Lee"
+            class="h-44 w-44 rounded-xl border border-ivory-200 object-cover shadow-xs"
+          />
+          <h2 class="mt-4 font-serif text-2xl font-bold text-forest-950">李龍山牧師</h2>
+          <p class="text-sm font-medium text-neutral-600" data-no-convert>Pastor Joshua Lee</p>
+          <p class="mt-1 text-xs font-bold tracking-wider text-cinnabar-700">英文帶領牧師</p>
+          <p class="mt-2 text-xs text-neutral-600">
+            <a href="mailto:Josh.lee@cfcchayward.org" data-no-convert>Josh.lee@cfcchayward.org</a>
+          </p>
+        </div>
+        <div class="space-y-3 text-base leading-[1.85] text-neutral-800 md:col-span-9">
+          <p>
+            李龍山牧師（Pastor Joshua Lee）自 2005 年起全職服事於海沃教會，目前帶領英語事工 The Crossing。他自 1981 年起在灣區成長，畢業於加州大學柏克萊分校（UC Berkeley）心理學與藝術雙學士，並於西方神學院（Western Seminary）完成裝備。
+          </p>
+          <p>
+            投入教會牧養前，李牧師曾於多個非營利機構從事輔導與社工服務。他與妻子 Melissa 深信亞裔教會肩負跨世代、跨文化的獨特使命，盼望幫助信徒在基督裡活出真實、關係化且具使命感的生命。
+          </p>
+        </div>
+      </article>
+
+      <!-- 3. 張麗麗牧師 -->
+      <article class="grid gap-8 py-10 md:grid-cols-12">
+        <div class="md:col-span-3">
+          <img
+            src={url('/images/staff/07-pastoral-minister-lisa-300x300.webp')}
+            alt="張麗麗牧師 Pastor Lisa Zhang"
+            class="h-44 w-44 rounded-xl border border-ivory-200 object-cover shadow-xs"
+          />
+          <h2 class="mt-4 font-serif text-2xl font-bold text-forest-950">張麗麗牧師</h2>
+          <p class="text-sm font-medium text-neutral-600" data-no-convert>Pastor Lisa Zhang</p>
+          <p class="mt-1 text-xs font-bold tracking-wider text-cinnabar-700">中文部牧師</p>
+        </div>
+        <div class="space-y-3 text-base leading-[1.85] text-neutral-800 md:col-span-9">
+          <p>
+            張麗麗牧師在中文部忠心牧養弟兄姊妹，參與主日講台證道、成人主日學、小組團契與姊妹關懷事工，以溫柔堅定的聖經教導陪伴家庭與新朋友在主裡紮根成長。
+          </p>
+        </div>
+      </article>
+
+      <!-- 4. 戴得人牧師 -->
+      <article class="grid gap-8 py-10 md:grid-cols-12">
+        <div class="md:col-span-3">
+          <img
+            src={url('/images/staff/dfp-300x300.webp')}
+            alt="戴得人牧師"
+            class="h-44 w-44 rounded-xl border border-ivory-200 object-cover shadow-xs"
+          />
+          <h2 class="mt-4 font-serif text-2xl font-bold text-forest-950">戴得人牧師</h2>
+          <p class="mt-1 text-xs font-bold tracking-wider text-cinnabar-700">教牧同工</p>
+        </div>
+        <div class="space-y-3 text-base leading-[1.85] text-neutral-800 md:col-span-9">
+          <p>
+            戴得人牧師與教牧團隊同心事奉，關懷會眾靈命成長、門徒訓練與教會各項事工推展。
+          </p>
+        </div>
+      </article>
+
+      <!-- 5. 柯惠珍傳道 -->
+      <article class="grid gap-8 py-10 md:grid-cols-12">
+        <div class="md:col-span-3">
+          <img
+            src={url('/images/staff/1e242a74f47322d3a1f9e75d9ecf50ff-300x300.webp')}
+            alt="柯惠珍傳道"
+            class="h-44 w-44 rounded-xl border border-ivory-200 object-cover shadow-xs"
+          />
+          <h2 class="mt-4 font-serif text-2xl font-bold text-forest-950">柯惠珍傳道</h2>
+          <p class="mt-1 text-xs font-bold tracking-wider text-cinnabar-700">教牧傳道</p>
+        </div>
+        <div class="space-y-3 text-base leading-[1.85] text-neutral-800 md:col-span-9">
+          <p>
+            柯惠珍傳道委身於教會牧養與關懷服事，陪伴弟兄姊妹在禱告、查經與團契生活中經歷神的恩典與帶領。
+          </p>
+        </div>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

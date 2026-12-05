@@ -1,40 +1,113 @@
 ---
-import { NAV_ITEMS, SITE } from '../data/site';
+import { getCollection } from 'astro:content';
+import { SITE } from '../data/site';
 import { url } from '../lib/url';
+
+const recentGarden = (await getCollection('garden'))
+  .sort((a, b) => b.data.date.localeCompare(a.data.date))
+  .slice(0, 4);
+
+const recentSermonYears = (await getCollection('sermons'))
+  .sort((a, b) => b.data.year - a.data.year)
+  .slice(0, 4);
 ---
 
-<footer class="bg-neutral-950 text-neutral-300 border-t border-white/10">
-  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
-    <div class="grid gap-10 md:grid-cols-3">
-      <div class="md:col-span-2 space-y-3">
-        <a href={url('/')} class="inline-flex items-center gap-2.5 font-display text-base font-bold tracking-tight text-white">
-          <span class="inline-block h-2.5 w-2.5 rounded-full bg-white" aria-hidden="true"></span>
+<footer class="border-t border-gold-400/20 bg-forest-950 text-ivory-200">
+  <div class="mx-auto max-w-[1240px] px-6 py-14">
+    <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+      <!-- Column 1: Church Identity -->
+      <div class="space-y-3">
+        <a href={url('/')} class="inline-flex items-center gap-3 font-serif text-lg font-bold tracking-[0.12em] text-white">
+          <span class="flex h-9 w-9 items-center justify-center rounded-sm bg-white p-1">
+            <img
+              src={url('/images/branding/logo-mark.webp')}
+              alt={`${SITE.name} 標誌`}
+              class="h-7 w-7 object-contain"
+              width="28"
+              height="28"
+            />
+          </span>
           <span>{SITE.name}</span>
         </a>
-        <p class="max-w-md text-sm leading-relaxed text-neutral-400">
-          {SITE.tagline}
+        <p class="text-sm leading-relaxed text-ivory-200/80">
+          {SITE.address.full}<br />
+          電話：<a href={SITE.phoneHref} class="hover:text-white transition-colors">{SITE.phone}</a><br />
+          電郵：<a href={`mailto:${SITE.email}`} class="hover:text-white transition-colors">{SITE.email}</a><br />
+          辦公室：{SITE.hours}
         </p>
-        <p class="pt-1 text-sm text-neutral-400">
-          {SITE.address.full} &bull;{' '}
-          <a href={`mailto:${SITE.email}`} class="hover:text-white transition-colors">{SITE.email}</a>
-        </p>
+        <div class="flex flex-wrap gap-3 pt-1 text-xs font-medium text-gold-400">
+          <a href={SITE.social.youtubeLive} target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">YouTube 直播</a>
+          <span aria-hidden="true">·</span>
+          <a href={SITE.social.facebook} target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Facebook</a>
+          <span aria-hidden="true">·</span>
+          <a href={SITE.social.instagram} target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Instagram</a>
+        </div>
       </div>
 
+      <!-- Column 2: 初來乍到與事工 -->
       <div>
-        <h3 class="font-mono text-xs font-semibold uppercase tracking-widest text-neutral-400">Navigation</h3>
-        <ul class="mt-3 space-y-2 text-sm">
-          <li><a href={url('/')} class="hover:text-white transition-colors">Home</a></li>
-          {NAV_ITEMS.map((item) => (
+        <h3 class="text-xs font-bold tracking-[0.18em] text-gold-400">初來乍到與事工</h3>
+        <ul class="mt-3.5 space-y-2.5 text-sm">
+          <li><a href={url('/about/new-here')} class="hover:text-white transition-colors">新朋友指南</a></li>
+          <li><a href={url('/about/location-parking')} class="hover:text-white transition-colors">停車指引與交通</a></li>
+          <li><a href={url('/sunday-service')} class="hover:text-white transition-colors">中文主日聚會</a></li>
+          <li><a href={url('/ministries/adults')} class="hover:text-white transition-colors">家庭與成人團契</a></li>
+          <li><a href={url('/ministries/choir')} class="hover:text-white transition-colors">海沃詩班與兒童事工</a></li>
+          <li><a href={url('/offering')} class="hover:text-white transition-colors">奉獻說明</a></li>
+          <li>
+            <a href={SITE.social.englishSite} target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors" data-no-convert>
+              English Ministry ↗
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Column 3: 海沃園地靈修文集 -->
+      <div>
+        <h3 class="text-xs font-bold tracking-[0.18em] text-gold-400">靈修文集</h3>
+        <ul class="mt-3.5 space-y-2.5 text-sm">
+          {recentGarden.map((post) => (
             <li>
-              <a href={url(item.href)} class="hover:text-white transition-colors">{item.label}</a>
+              <a href={url(`/garden/${post.id}`)} class="line-clamp-1 hover:text-white transition-colors">
+                {post.data.title}
+              </a>
             </li>
           ))}
+          <li class="pt-1">
+            <a href={url('/garden')} class="font-semibold text-gold-400 hover:text-white transition-colors">
+              瀏覽全部海沃園地文章 →
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Column 4: 證道錄音 -->
+      <div>
+        <h3 class="text-xs font-bold tracking-[0.18em] text-gold-400">證道錄音</h3>
+        <ul class="mt-3.5 space-y-2.5 text-sm">
+          {recentSermonYears.map((yr) => (
+            <li>
+              <a href={url(`/sermons/${yr.data.year}`)} class="hover:text-white transition-colors">
+                {yr.data.title}（{yr.data.items.length} 篇）
+              </a>
+            </li>
+          ))}
+          <li class="pt-1">
+            <a href={url('/sermons')} class="font-semibold text-gold-400 hover:text-white transition-colors">
+              完整 1980–2026 講道典藏 →
+            </a>
+          </li>
         </ul>
       </div>
     </div>
 
-    <div class="mt-10 border-t border-white/10 pt-6 text-xs text-neutral-500">
-      &copy; {new Date().getFullYear()} {SITE.name}. All rights reserved.
+    <div class="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-ivory-200/70">
+      <span>&copy; {new Date().getFullYear()} {SITE.name} {SITE.englishName}</span>
+      <div class="flex items-center gap-2" data-no-convert>
+        <button type="button" data-script-btn="zh-Hant" data-theme="dark" aria-pressed="true" class="rounded bg-forest-900 px-2.5 py-1 text-white hover:underline">繁體中文</button>
+        <span aria-hidden="true">|</span>
+        <button type="button" data-script-btn="zh-Hans" data-theme="dark" aria-pressed="false" class="rounded px-2.5 py-1 text-ivory-200 hover:text-white hover:underline">简体中文</button>
+      </div>
     </div>
   </div>
 </footer>

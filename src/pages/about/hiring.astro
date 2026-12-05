@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { SITE } from '../../data/site';
+---
+
+<BaseLayout
+  title="聘募公告"
+  description="中華歸主海沃教會誠聘全職中文部牧者／傳道人，誠摯歡迎有負擔服事北美華人教會的同工與我們聯繫。"
+>
+  <PageHeader
+    eyebrow="‖ 誠摯歡迎一起同工 ‖"
+    watermark="Hiring"
+    breadcrumbs={[{ label: '關於我們', href: '/about/our-story' }, { label: '聘募公告' }]}
+  >
+    聘募公告
+    <Fragment slot="subtitle">
+      誠聘全職中文部牧者／傳道人，與教牧團隊同心牧養東灣多元背景的華人會眾。
+    </Fragment>
+  </PageHeader>
+
+  <section class="mx-auto max-w-[920px] px-4 py-14 sm:px-6">
+    <div class="space-y-8 divide-y divide-ivory-200">
+      <div>
+        <h2 class="font-serif text-2xl font-bold text-forest-950">一、教會簡介</h2>
+        <p class="mt-3 text-base leading-[1.9] text-neutral-800">
+          中華歸主海沃教會位於舊金山東灣海沃市（Hayward, CA），由一群愛主的基督徒於 1980 年建立。經由歷任忠心愛主牧者的擺上，教會興旺成長為忠於聖經、重視靈命成長及宣教的教會。目前中英文成人聚會人數約 350 人，其中中文成人會眾約 200 人，背景多元，來自大陸、台灣、香港及東南亞等地區。我們看重神廣大的國度、福音的傳講、真理的教導與生命的見證。
+        </p>
+      </div>
+
+      <div class="pt-8">
+        <h2 class="font-serif text-2xl font-bold text-forest-950">二、應徵資格與服事負擔</h2>
+        <ul class="mt-3 list-disc space-y-2 pl-5 text-base leading-relaxed text-neutral-800">
+          <li>重生得救，清楚全職事奉呼召，認同本教會信仰宣言與異象。</li>
+          <li>具神學院道學碩士（M.Div）或相關神學學位，具北美華人教會牧會經驗者尤佳。</li>
+          <li>能以流利國語／普通話講道與牧養，具團隊合作精神，關懷跨世代家庭、長者與年輕族群。</li>
+        </ul>
+      </div>
+
+      <div class="pt-8">
+        <h2 class="font-serif text-2xl font-bold text-forest-950">三、聯絡與申請方式</h2>
+        <p class="mt-3 text-base leading-[1.9] text-neutral-800">
+          有意應徵或推薦合適牧者，請將個人履歷、蒙召見證與講道錄音連結寄至教會辦公室：<a href={`mailto:${SITE.email}`} class="font-semibold text-cinnabar-700">{SITE.email}</a>，或致電 <a href={SITE.phoneHref} class="font-semibold text-forest-950">{SITE.phone}</a> 洽詢。
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
